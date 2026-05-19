@@ -1,0 +1,71 @@
+{
+  "capabilities": {
+    "fields": [
+      "id",
+      "type",
+      "status",
+      "title",
+      "space",
+      "history",
+      "version",
+      "position",
+      "extensions",
+      "_links",
+      "_expandable"
+    ],
+    "bodyFormats": [],
+    "links": {
+      "webui": "/spaces/SH5/pages/9798993/%D0%9A%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F+%D0%B8+%D1%81%D0%BA%D0%BB%D0%B0%D0%B4%D1%81%D0%BA%D0%BE%D0%B9+%D1%83%D1%87%D0%B5%D1%82",
+      "edit": "/pages/resumedraft.action?draftId=9798993&draftShareId=d64d492e-7966-4f2d-9e69-5e3a8fa64ff7",
+      "tinyui": "/x/UYWV",
+      "collection": "/rest/api/content",
+      "base": "https://docs.rkeeper.ru",
+      "context": "",
+      "self": "https://docs.rkeeper.ru/rest/api/content/9798993"
+    }
+  },
+  "pages": [
+    {
+      "id": "9798993",
+      "name": "Калькуляция и складской учет",
+      "title": "Калькуляция и складской учет",
+      "version": 8,
+      "bodyLength": 2223,
+      "hasChildren": false,
+      "links": {
+        "webui": "/spaces/SH5/pages/9798993/%D0%9A%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F+%D0%B8+%D1%81%D0%BA%D0%BB%D0%B0%D0%B4%D1%81%D0%BA%D0%BE%D0%B9+%D1%83%D1%87%D0%B5%D1%82",
+        "edit": "/pages/resumedraft.action?draftId=9798993&draftShareId=d64d492e-7966-4f2d-9e69-5e3a8fa64ff7",
+        "tinyui": "/x/UYWV",
+        "collection": "/rest/api/content",
+        "base": "https://docs.rkeeper.ru",
+        "context": "",
+        "self": "https://docs.rkeeper.ru/rest/api/content/9798993"
+      }
+    },
+    {
+      "id": "1146986",
+      "name": "StoreHouse Pro",
+      "title": "StoreHouse Pro",
+      "version": 14,
+      "bodyLength": 602,
+      "hasChildren": false,
+      "links": {
+        "webui": "/spaces/SH5/pages/1146986/StoreHouse+Pro",
+        "edit": "/pages/resumedraft.action?draftId=1146986",
+        "tinyui": "/x/aoAR",
+        "collection": "/rest/api/content",
+        "base": "https://docs.rkeeper.ru",
+        "context": "",
+        "self": "https://docs.rkeeper.ru/rest/api/content/1146986"
+      }
+    }
+  ],
+  "metadata": {
+    "space": {
+      "key": "SH5",
+      "name": "StoreHouse Pro",
+      "type": "global"
+    },
+    "attachments": 0
+  }
+}

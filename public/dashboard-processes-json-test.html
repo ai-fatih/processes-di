@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Process Enrichment — Тест 3 процессов</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0d1117; color: #c9d1d9; padding: 20px;
+}
+h1 { color: #58a6ff; font-size: 22px; margin-bottom: 4px; }
+.subtitle { color: #8b949e; font-size: 13px; margin-bottom: 20px; }
+
+.columns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+.col {
+  flex: 1; min-width: 320px; max-width: 600px;
+  background: #161b22; border: 1px solid #30363d; border-radius: 8px; overflow: hidden;
+}
+
+.col-header {
+  padding: 14px 16px; border-bottom: 1px solid #30363d;
+  background: #1c2128;
+}
+.col-header h2 { font-size: 15px; color: #f0f6fc; }
+.col-header .meta { font-size: 11px; color: #8b949e; margin-top: 4px; }
+
+.col-body { padding: 12px 16px; }
+
+.field-group {
+  margin-bottom: 16px; border: 1px solid #21262d; border-radius: 6px; overflow: hidden;
+}
+.field-group-title {
+  padding: 8px 12px; font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.5px; border-bottom: 1px solid #21262d;
+  display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+}
+.field-group-title:hover { background: #1c2128; }
+.field-group-body { padding: 8px 12px; font-size: 12px; line-height: 1.6; }
+.field-group-body.collapsed { display: none; }
+
+.field-row { display: flex; justify-content: space-between; padding: 2px 0; }
+.field-label { color: #8b949e; }
+.field-value { text-align: right; max-width: 60%; word-break: break-all; }
+.status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.dot-green { background: #3fb950; }
+.dot-yellow { background: #d29922; }
+.dot-red { background: #f85149; }
+.dot-gray { background: #30363d; }
+
+.tag {
+  display: inline-block; padding: 1px 6px; border-radius: 8px; font-size: 10px; margin: 1px;
+}
+.tag-blue { background: #1f6feb33; color: #58a6ff; }
+.tag-green { background: #23863633; color: #3fb950; }
+.tag-orange { background: #d2992233; color: #d29922; }
+.tag-red { background: #f8514933; color: #f85149; }
+.tag-purple { background: #a371f733; color: #a371f7; }
+.tag-gray { background: #21262d; color: #8b949e; }
+
+.bar { height: 4px; border-radius: 2px; margin-top: 4px; background: #21262d; }
+.bar-fill { height: 100%; border-radius: 2px; }
+
+.intent-row { display: flex; gap: 4px; margin: 4px 0; flex-wrap: wrap; }
+.intent-cell {
+  flex: 1; min-width: 60px; padding: 4px 6px; border-radius: 4px;
+  text-align: center; font-size: 10px; font-weight: 600; border: 1px solid;
+}
+.intent-cell.has { background: #23863622; border-color: #23863644; color: #3fb950; }
+.intent-cell.missing { background: #21262d; border-color: #30363d; color: #8b949e; }
+
+.coverage-grid { font-size: 11px; }
+.coverage-grid th { text-align: left; color: #8b949e; font-weight: 600; font-size: 10px; padding: 2px 4px; }
+.coverage-grid td { padding: 2px 4px; }
+.coverage-grid .yes { color: #3fb950; }
+.coverage-grid .no { color: #f85149; }
+.coverage-grid .partial { color: #d29922; }
+
+.action-btn {
+  display: inline-block; padding: 4px 12px; border-radius: 4px;
+  font-size: 11px; font-weight: 500; cursor: pointer; border: 1px solid #30363d;
+  background: #0d1117; color: #c9d1d9; margin: 2px; text-decoration: none;
+}
+.action-btn:hover { border-color: #58a6ff; color: #58a6ff; }
+
+.gap-highlight { padding: 8px 12px; margin: 6px 0; border-radius: 6px; font-size: 11px; }
+.gap-error { background: #f8514911; border-left: 3px solid #f85149; }
+.gap-warning { background: #d2992211; border-left: 3px solid #d29922; }
+.gap-ok { background: #3fb95011; border-left: 3px solid #3fb950; }
+
+.gap-title { font-weight: 600; margin-bottom: 4px; }
+.gap-detail { color: #8b949e; }
+
+.block-item {
+  padding: 6px 8px; margin: 4px 0; border-radius: 4px;
+  background: #0d1117; border: 1px solid #21262d; font-size: 11px;
+}
+.block-item .type-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 10px; margin-right: 4px; }
+.block-intent { font-size: 10px; color: #8b949e; }
+
+.summary-bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin: 6px 0; }
+.summary-bar .seg { }
+</style>
+</head>
+<body>
+
+<h1>🧪 Process Enrichment — 3 целевых процесса</h1>
+<p class="subtitle">Side-by-side gap analysis: Импортированные заявки · Обработка заявок · Создание заявки вручную</p>
+
+<div id="app">
+  <div class="spinner" style="text-align:center;padding:60px;color:#8b949e">Загрузка...</div>
+</div>
+
+<script>
+const PROCESS_SLUGS = [
+  'импортированные-заявки',
+  'обработка-заявок',
+  'создание-заявки-вручную'
+];
+
+const CANONICAL_TO_SLUG = {
+  'storehouse.requests.import': 'импортированные-заявки',
+  'storehouse.requests.process': 'обработка-заявок',
+  'storehouse.requests.create': 'создание-заявки-вручную'
+};
+
+const PROCESS_LABELS = {
+  'импортированные-заявки': { short: 'Импорт', bg: '#1f6feb11', accent: '#58a6ff' },
+  'обработка-заявок': { short: 'Обработка', bg: '#f0883e11', accent: '#f0883e' },
+  'создание-заявки-вручную': { short: 'Создание', bg: '#3fb95011', accent: '#3fb950' }
+};
+
+const INTENT_GROUPS = {
+  '🔵 Подготовка': {
+    color: '#58a6ff',
+    intents: ['info', 'where', 'when', 'who', 'forwhat', 'can', 'need', 'limit']
+  },
+  '🟢 Действие': {
+    color: '#3fb950',
+    intents: ['howto', 'which', 'example', 'check', 'howmuch']
+  },
+  '🟡 Проблемы': {
+    color: '#d29922',
+    intents: ['blocking', 'error']
+  },
+  '🔴 Результат': {
+    color: '#f85149',
+    intents: ['result', 'history', 'difference', 'replace']
+  }
+};
+
+const ALL_INTENTS = Object.values(INTENT_GROUPS).flatMap(g => g.intents);
+
+const INTENT_LABELS = {
+  // 🔵 Подготовка
+  info: { label: 'info', desc: 'что такое', group: '🔵 Подготовка', color: '#58a6ff' },
+  where: { label: 'where', desc: 'где найти', group: '🔵 Подготовка', color: '#58a6ff' },
+  when: { label: 'when', desc: 'когда', group: '🔵 Подготовка', color: '#58a6ff' },
+  who: { label: 'who', desc: 'кто может', group: '🔵 Подготовка', color: '#58a6ff' },
+  forwhat: { label: 'forwhat', desc: 'зачем', group: '🔵 Подготовка', color: '#58a6ff' },
+  can: { label: 'can', desc: 'можно ли', group: '🔵 Подготовка', color: '#58a6ff' },
+  need: { label: 'need', desc: 'что нужно', group: '🔵 Подготовка', color: '#58a6ff' },
+  limit: { label: 'limit', desc: 'ограничения', group: '🔵 Подготовка', color: '#58a6ff' },
+  // 🟢 Действие
+  howto: { label: 'howto', desc: 'как сделать', group: '🟢 Действие', color: '#3fb950' },
+  which: { label: 'which', desc: 'какой', group: '🟢 Действие', color: '#3fb950' },
+  example: { label: 'example', desc: 'пример', group: '🟢 Действие', color: '#3fb950' },
+  check: { label: 'check', desc: 'проверить', group: '🟢 Действие', color: '#3fb950' },
+  howmuch: { label: 'howmuch', desc: 'сколько', group: '🟢 Действие', color: '#3fb950' },
+  // 🟡 Проблемы
+  blocking: { label: 'blocking', desc: 'блокировка', group: '🟡 Проблемы', color: '#d29922' },
+  error: { label: 'error', desc: 'ошибка', group: '🟡 Проблемы', color: '#f85149' },
+  // 🔴 Результат
+  result: { label: 'result', desc: 'результат', group: '🔴 Результат', color: '#f85149' },
+  history: { label: 'history', desc: 'история', group: '🔴 Результат', color: '#f85149' },
+  difference: { label: 'difference', desc: 'отличие', group: '🔴 Результат', color: '#f85149' },
+  replace: { label: 'replace', desc: 'заменить', group: '🔴 Результат', color: '#f85149' }
+};
+
+const VERB_COLORS = {
+  создать: '#1f6feb', редактировать: '#a371f7', удалить: '#f85149',
+  заполнить: '#d29922', обработать: '#f0883e', списать: '#e34c26',
+  сформировать: '#7ee787', активировать: '#3fb950', проверить: '#d2a8ff',
+  исправить: '#bc8cff', оприходовать: '#56d4dd', копировать: '#f778ba',
+  использовать: '#79c0ff', рассчитать: '#c9d1d9', установить: '#f0883e',
+  импортировать: '#58a6ff', работать: '#8b949e', изменить: '#f0883e'
+};
+
+const RAW_MD_INFO = {
+  'импортированные-заявки': {
+    subfiles: [
+      'заказчик-валюта-группа-валют-при-работе-с-предопла.md',
+      'комплект.md',
+      'модификаторы-в-импортированных-заявках.md',
+      'отпускные-суммы-заявок.md',
+      'подразделение-списания.md',
+      'суммы-и-ставки-налогов.md',
+      'услуги.md'
+    ],
+    h2Count: 0,
+    totalLines: 138,
+    mainFileSize: 23,
+    verbs: ['работать', 'списать', 'импортировать'],
+    subtitleSources: '7 подфайлов → 7 карточек'
+  },
+  'обработка-заявок': {
+    subfiles: [
+      'автоматическое-списание.md',
+      'обработка-заявки-создать-накладные-для-заявки.md',
+      'обработка-заявки-списание.md',
+      'онлайн-списание.md',
+      'отмена-списания-удаление-накладных-для-заявки.md',
+      'правила-создания-накладных-при-обработке-заявок.md',
+      'предполагаемый-расход.md',
+      'создание-акта-списания-егаис-для-немаркируемой-про.md',
+      'списание-модификаторов.md',
+      'способы-исправления-отрицательных-значений-в-предп.md'
+    ],
+    h2Count: 0,
+    totalLines: 513,
+    mainFileSize: 15,
+    verbs: ['списать', 'создать', 'удалить', 'исправить', 'формировать', 'изменить', 'оприходовать', 'копировать', 'использовать'],
+    subtitleSources: '10 подфайлов → 10 карточек'
+  },
+  'создание-заявки-вручную': {
+    subfiles: [
+      'заполнение-заявки.md',
+      'команды-контекстного-меню-заявка-товары.md'
+    ],
+    h2Count: 0,
+    totalLines: 215,
+    mainFileSize: 5,
+    verbs: ['заполнить', 'рассчитать', 'установить'],
+    subtitleSources: '2 подфайла → 2 карточки'
+  }
+};
+
+// ── Main ──
+let app = document.getElementById('app');
+
+Promise.all(PROCESS_SLUGS.map(slug =>
+  fetch('/api/process/' + slug).then(r => r.json()).catch(() => null)
+)).then(data => {
+  const processes = {};
+  PROCESS_SLUGS.forEach((slug, i) => { processes[slug] = data[i]; });
+  render(processes);
+});
+
+function render(processes) {
+  let html = '';
+  html += renderCommonFlowSection(processes);
+  html += '<div class="columns">';
+
+  for (const slug of PROCESS_SLUGS) {
+    const p = processes[slug];
+    if (!p) { html += colPlaceholder(slug); continue; }
+    html += renderColumn(slug, p);
+  }
+
+  html += '</div>';
+  app.innerHTML = html;
+}
+
+function colPlaceholder(slug) {
+  const info = PROCESS_LABELS[slug] || { short: slug, bg: '', accent: '#8b949e' };
+  return `<div class="col" style="background:${info.bg}">
+    <div class="col-header"><h2 style="color:${info.accent}">${info.short}</h2></div>
+    <div class="col-body" style="text-align:center;padding:40px;color:#f85149">Ошибка загрузки</div>
+  </div>`;
+}
+
+function renderColumn(slug, p) {
+  const info = PROCESS_LABELS[slug] || { short: slug, bg: '', accent: '#8b949e' };
+  const rawMd = RAW_MD_INFO[slug] || { subfiles: [], h2Count: 0, totalLines: 0, verbs: [] };
+  const flow = p.flow || { stages: [], transitions: [], entryPoints: [] };
+  const stageNames = flow.stages.map(s => s.id);
+  const cards = p.cards || [];
+  const totalBlocks = cards.reduce((s, c) => s + (c.zones?.blocks?.length || 0), 0);
+  const epicCount = flow.entryPoints.length;
+
+  let html = `<div class="col" style="background:${info.bg}">`;
+  html += `<div class="col-header">
+    <h2 style="color:${info.accent}">${p.meta?.title || slug}</h2>
+    <div class="meta">${p.canonicalId || '—'} · ${p.meta?.level || '—'} · priority ${p.priority || '—'}</div>
+  </div>`;
+  html += `<div class="col-body">`;
+
+  // ─── 0. HEALTH SCORE ───
+  html += renderHealthScore(p);
+
+  // ─── 1. SUMMARY BAR ───
+  html += renderSummaryBar(p);
+
+  // ─── 2. FLOW ───
+  html += renderFlowSection(flow);
+
+  // ─── 3. INTENT COVERAGE (stage × intent) ───
+  html += renderIntentCoverage(stageNames, flow.entryPoints);
+
+  // ─── 4. MATRIX ───
+  html += renderMatrixSection(p);
+
+  // ─── 5. ENTITY IDS ───
+  html += renderEntities(p.entityIds || []);
+
+  // ─── 6. PROBLEM IDS ───
+  html += renderProblems(p.problemIds || []);
+
+  // ─── 7. BLOCKING CONDITIONS ───
+  html += renderBlockingConditions(p.blockingConditions || []);
+
+  // ─── 8. CARDS & BLOCKS ───
+  html += renderCardsSection(cards);
+
+  // ─── 9. VERBS ───
+  html += renderVerbs(rawMd.verbs);
+
+  // ─── 10. GAP ANALYSIS ───
+  html += renderGapAnalysis(p, rawMd, cards.length, totalBlocks);
+
+  html += `</div></div>`;
+  return html;
+}
+
+// ── HEALTH SCORE ──
+function renderHealthScore(p) {
+  const flow = p.flow || { stages: [], transitions: [], entryPoints: [] };
+  const cards = p.cards || [];
+  let score = 0;
+  let maxScore = 100;
+
+  // ProblemIds (max 20)
+  const hasProblems = (p.problemIds || []).length > 0;
+  if (hasProblems) score += 20;
+
+  // Cards (max 20)
+  const cardScore = Math.min(cards.length / 4, 1) * 20;
+  score += cardScore;
+
+  // Entities (max 15)
+  const entityScore = Math.min((p.entityIds || []).length / 3, 1) * 15;
+  score += entityScore;
+
+  // Blocking conditions (max 10)
+  const hasBlocking = (p.blockingConditions || []).length > 0;
+  if (hasBlocking) score += 10;
+
+  // Flow stages (max 10)
+  const stageScore = Math.min(flow.stages.length / 3, 1) * 10;
+  score += stageScore;
+
+  // Entry point diversity — all 4 intents present? (max 15)
+  const intents = new Set(flow.entryPoints.map(ep => ep.intent));
+  const intentScore = (intents.has('info') && intents.has('howto') && intents.has('blocking') && intents.has('error')) ? 15 : 5;
+  score += intentScore;
+
+  // Entry overrides (custom queries) (max 10)
+  const hasOverrides = flow.entryPoints.some(ep => ep.query.length > 30);
+  if (hasOverrides) score += 10;
+
+  const pct = Math.round(score);
+  const color = pct >= 80 ? '#3fb950' : pct >= 50 ? '#d29922' : '#f85149';
+  const label = pct >= 80 ? 'Хорошо' : pct >= 50 ? 'Средне' : 'Слабо';
+
+  return `<div style="margin-bottom:12px;padding:8px 12px;border-radius:6px;border:1px solid ${color}44;background:${color}11">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+      <span style="font-size:12px;font-weight:600;color:${color}">Health: ${pct}/100 · ${label}</span>
+      <span style="font-size:10px;color:#8b949e">${hasProblems?'✓ prob':'✗ prob'} · ${cards.length}cards · ${flow.stages.length}stages</span>
+    </div>
+    <div class="bar"><div class="bar-fill" style="width:${pct}%;background:${color}"></div></div>
+  </div>`;
+}
+
+// ── SUMMARY BAR ──
+function renderSummaryBar(p) {
+  const flow = p.flow || { stages: [], entryPoints: [] };
+  const cards = p.cards || [];
+  const totalItems = flow.stages.length + flow.entryPoints.length + cards.length + (p.entityIds?.length || 0) + (p.problemIds?.length || 0) + (p.blockingConditions?.length || 0);
+  return `<div class="field-group">
+    <div class="field-group-title">Сводка</div>
+    <div class="field-group-body">
+      ${fieldRow('Flow этапы', flow.stages.length, 'stage', 4)}
+      ${fieldRow('Entry points', flow.entryPoints.length, 'entry', 14)}
+      ${fieldRow('Карточки', cards.length, 'card', 8)}
+      ${fieldRow('Блоки', cards.reduce((s,c) => s+(c.zones?.blocks?.length||0), 0), 'block', 10)}
+      ${fieldRow('Сущности', p.entityIds?.length || 0, 'entity', 5)}
+      ${fieldRow('Проблемы', p.problemIds?.length || 0, 'problem', 1)}
+      ${fieldRow('Блокировки', p.blockingConditions?.length || 0, 'blocking', 3)}
+    </div>
+  </div>`;
+}
+
+function fieldRow(label, val, type, target) {
+  const dot = val >= target ? 'dot-green' : val > 0 ? 'dot-yellow' : 'dot-red';
+  return `<div class="field-row">
+    <span class="field-label"><span class="status-dot ${dot}"></span>${label}</span>
+    <span class="field-value"><strong>${val}</strong> / ${target}</span>
+  </div>`;
+}
+
+// ── FLOW ──
+function renderFlowSection(flow) {
+  let html = `<div class="field-group">
+    <div class="field-group-title" onclick="toggleBody(this)">🔄 Flow <span style="color:#8b949e">${flow.stages.length} этапов, ${flow.transitions.length} переходов</span></div>
+    <div class="field-group-body">`;
+
+  if (flow.stages.length === 0) {
+    html += `<div style="color:#f85149">Нет этапов</div>`;
+  } else {
+    html += `<div style="display:flex;align-items:center;flex-wrap:wrap;gap:2px;margin-bottom:6px">`;
+    flow.stages.forEach((st, i) => {
+      const c = st.color || '#30363d';
+      html += `<span style="display:inline-flex;align-items:center;padding:3px 8px;border-radius:4px;border:1px solid ${c}44;background:${c}22;color:${c};font-size:11px;font-weight:500">${st.title}</span>`;
+      if (i < flow.stages.length - 1) html += `<span style="color:#30363d;font-size:14px">→</span>`;
+    });
+    html += `</div>`;
+
+    if (flow.transitions.length > 0) {
+      html += `<div style="font-size:11px;color:#8b949e">`;
+      flow.transitions.forEach(t => {
+        html += `<div>${t.from} → ${t.to}: <em>${t.on}</em></div>`;
+      });
+      html += `</div>`;
+    }
+  }
+
+  html += `</div></div>`;
+  return html;
+}
+
+// ── INTENT COVERAGE ──
+function renderIntentCoverage(stages, entryPoints) {
+  let html = `<div class="field-group">
+    <div class="field-group-title" onclick="toggleBody(this)">🎯 Интенты (stage × intent) <span style="color:#8b949e">${entryPoints.length} точек</span></div>
+    <div class="field-group-body">`;
+
+  // Group by group
+  for (const [groupName, groupData] of Object.entries(INTENT_GROUPS)) {
+    const intents = groupData.intents;
+    const groupColor = groupData.color;
+
+    html += `<div style="margin-top:12px;padding:6px 8px;background:${groupColor}11;border-left:3px solid ${groupColor};border-radius:4px">
+      <div style="font-size:11px;font-weight:600;color:${groupColor};margin-bottom:4px">${groupName}</div>
+      <table class="coverage-grid" style="width:100%;margin-left:8px"><thead><tr><th style="font-size:10px;width:60px">stage</th>`;
+
+    intents.forEach(intent => {
+      const info = INTENT_LABELS[intent];
+      html += `<th style="color:${info.color};font-size:9px" title="${info.desc}">${intent}</th>`;
+    });
+    html += `</tr></thead><tbody>`;
+
+    for (const stageId of stages) {
+      if (stageId === 'error') continue;
+      html += `<tr><td style="font-size:10px"><strong>${stageId}</strong></td>`;
+      intents.forEach(intent => {
+        const has = entryPoints.some(ep => ep.intent === intent && ep.stage === stageId);
+        html += `<td class="${has ? 'yes' : 'no'}" style="font-size:10px">${has ? '✓' : '✗'}</td>`;
+      });
+      html += `</tr>`;
+    }
+
+    html += `</tbody></table></div>`;
+  }
+
+  // Summary
+  html += `<div style="margin-top:8px;font-size:10px;color:#8b949e;display:flex;flex-wrap:wrap;gap:4px">`;
+  for (const [groupName, groupData] of Object.entries(INTENT_GROUPS)) {
+    const count = entryPoints.filter(ep => groupData.intents.includes(ep.intent)).length;
+    html += `<span style="color:${groupData.color}">●</span> ${groupName.split(' ')[1]}: <strong style="color:${count > 0 ? groupData.color : '#8b949e'}">${count}</strong>`;
+  }
+  html += `</div>`;
+
+  html += `</div></div>`;
+  return html;
+}
+
+// ── MATRIX ──
+function renderMatrixSection(p) {
+  let html = `<div class="field-group">
+    <div class="field-group-title" onclick="toggleBody(this)">🧩 Matrix</div>
+    <div class="field-group-body">`;
+
+  html += fieldRowFull('canonicalId', `<code style="font-size:11px;color:#58a6ff">${p.canonicalId || '—'}</code>`);
+  html += fieldRowFull('goalId', p.goalId || '—');
+  html += fieldRowFull('subgoalId', p.subgoalId || '—');
+  html += fieldRowFull('programId', p.programId || '—');
+  html += fieldRowFull('priority', p.priority || '—');
+  html += fieldRowFull('status', p.meta?.status || '—');
+  html += fieldRowFull('level', p.meta?.level || '—');
+  html += fieldRowFull('entryTriggers', (p.entryTriggers || []).length ? (p.entryTriggers || []).map(t => `<span class="tag tag-blue">${t}</span>`).join(' ') : '<span style="color:#f85149">—</span>');
+  html += fieldRowFull('searchableTerms', (p.searchableTerms || []).length + ' фраз');
+  html += fieldRowFull('aiQuestions', (p.aiQuestions || []).length ? (p.aiQuestions || []).map(q => `<span class="tag tag-purple">${q}</span>`).join(' ') : '<span style="color:#f85149">—</span>');
+  html += fieldRowFull('relatedProcesses', renderRelatedLinks(p.relatedProcessIds || [], p.flow));
+  html += fieldRowFull('semantic (synonyms)', (p.search?.semantic || []).length ? (p.search?.semantic || []).map(s => `<span class="tag tag-orange">${s}</span>`).join(' ') : '<span style="color:#8b949e">—</span>');
+
+  html += `</div></div>`;
+  return html;
+}
+
+function fieldRowFull(label, value) {
+  const isEmpty = value === '—' || value === '<span style="color:#f85149">—</span>' || value === null || value === undefined;
+  const dot = isEmpty ? 'dot-red' : 'dot-green';
+  return `<div class="field-row">
+    <span class="field-label"><span class="status-dot ${dot}"></span>${label}</span>
+    <span class="field-value">${value || '—'}</span>
+  </div>`;
+}
+
+// ── ENTITIES ──
+function renderRelatedLinks(ids, flow) {
+  if (!ids.length) return '<span style="color:#f85149">—</span>';
+  const externalTransitions = (flow?.transitions || []).filter(t => !flow.stages.find(s => s.id === t.to));
+  return ids.map(id => {
+    const slug = CANONICAL_TO_SLUG[id];
+    const info = slug ? PROCESS_LABELS[slug] : null;
+    const color = info ? info.accent : '#8b949e';
+    const label = info ? info.short : id.split('.').pop();
+    const externalT = externalTransitions.find(t => CANONICAL_TO_SLUG[id] && t.to);
+    const stageHint = externalT ? ` → ${externalT.to}` : '';
+    return `<span class="tag" style="background:${color}22;color:${color};border:1px solid ${color}44">${label}${stageHint}</span>`;
+  }).join(' → ');
+}
+
+function renderCommonFlowSection(processes) {
+  return `<div style="margin-bottom:20px;background:#161b22;border:1px solid #30363d;border-radius:8px;padding:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h2 style="color:#f0f6fc;font-size:16px;margin:0">♻️ Глобальный жизненный цикл заявки</h2>
+      <span style="font-size:11px;color:#8b949e">Обработать = Списать = Провести</span>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap;margin-bottom:10px">
+      <div style="text-align:center;padding:6px 10px;border-radius:4px;background:#3fb95022;border:1px solid #3fb95044">
+        <div style="font-size:12px;font-weight:600;color:#3fb950">Создание</div>
+        <div style="font-size:8px;color:#8b949e">create→fill→activate</div>
+      </div>
+      <div style="color:#30363d;font-size:16px;">→</div>
+      <div style="text-align:center;padding:6px 10px;border-radius:4px;background:#a371f722;border:1px solid #a371f744">
+        <div style="font-size:12px;font-weight:600;color:#a371f7">Активация</div>
+        <div style="font-size:8px;color:#8b949e">activate</div>
+      </div>
+      <div style="color:#30363d;font-size:16px;">→</div>
+      <div style="text-align:center;padding:6px 10px;border-radius:4px;background:#f0883e22;border:1px solid #f0883e44">
+        <div style="font-size:12px;font-weight:600;color:#f0883e">process</div>
+      </div>
+      <div style="color:#3fb950;font-size:16px;">┐</div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap;margin-bottom:8px">
+      <div style="color:#58a6ff;font-size:16px;">┌─────────</div>
+      <div style="text-align:center;padding:6px 10px;border-radius:4px;background:#58a6ff22;border:1px solid #58a6ff44">
+        <div style="font-size:12px;font-weight:600;color:#58a6ff">Импорт</div>
+        <div style="font-size:8px;color:#8b949e">import</div>
+      </div>
+      <div style="color:#58a6ff;font-size:16px;">──────→</div>
+      <div style="text-align:center;padding:6px 10px;border-radius:4px;background:#f0883e22;border:1px solid #f0883e44">
+        <div style="font-size:12px;font-weight:600;color:#f0883e">process</div>
+      </div>
+      <div style="color:#3fb950;font-size:16px;">┘</div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap;margin-bottom:8px">
+      <div style="text-align:center;padding:6px 12px;border-radius:4px;background:#f0883e22;border:2px solid #f0883e">
+        <div style="font-size:12px;font-weight:600;color:#f0883e">Обработка заявок</div>
+        <div style="font-size:8px;color:#8b949e">process→close (финальный)</div>
+      </div>
+    </div>
+    
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:10px;color:#8b949e">
+      <span><span style="color:#3fb950">●</span> создание-заявки-вручную</span>
+      <span><span style="color:#58a6ff">●</span> импортированные-заявки</span>
+      <span><span style="color:#f0883e">●</span> обработка-заявок</span>
+    </div>
+    <div style="margin-top:8px;padding:6px 10px;background:#f0883e11;border-radius:4px;font-size:10px;color:#8b949e;text-align:center">
+      <strong style="color:#f0883e">Обработка заявок</strong> — финальный процесс (process→close). Создание и Импорт имеют внутри process и через <strong style="color:#f0883e">relatedProcessIds</strong> указывают на него
+    </div>
+  </div>`;
+}
+
+function renderEntities(entities) {
+  let html = `<div class="field-group">
+    <div class="field-group-title" onclick="toggleBody(this)">📦 Сущности <span style="color:#8b949e">${entities.length}</span></div>
+    <div class="field-group-body">`;
+
+  if (entities.length === 0) {
+    html += `<div style="color:#f85149">Нет сущностей</div>`;
+  } else {
+    entities.forEach(e => { html += `<span class="tag tag-blue">${e}</span> `; });
+  }
+
+  html += `</div></div>`;
+  return html;
+}
+
+// ── PROBLEMS ──
+function renderProblems(problemIds) {
+  let html = `<div class="field-group">
+    <div class="field-group-title" onclick="toggleBody(this)">⚠ Проблемы <span style="color:#8b949e">${problemIds.length}</span></div>
+    <div class="field-group-body">`;
+
+  if (problemIds.length === 0) {
+    html += `<div style="color:#f85149">Не привязано ни одной проблемы</div>`;
+  } else {
+    problemIds.forEach(pid => { html += `<span class="tag tag-red">${pid}</span> `; });
+  }
+
+  html += `</div></div>`;
+  return html;
+}
+
+// ── BLOCKING CONDITIONS ──
+function renderBlockingConditions(conditions) {
+  let html = `<div class="field-group">
+    <div class="field-group-title" onclick="toggleBody(this)">🚧 Блокировки <span style="color:#8b949e">${conditions.length}</span></div>
+    <div class="field-group-body">`;
+
+  if (conditions.length === 0) {
+    html += `<div style="color:#f85149">Нет blocking conditions</div>`;
+  } else {
+    conditions.forEach(c => { html += `<div style="font-size:11px;color:#d29922;padding:2px 0">⚠ ${c}</div>`; });
+  }
+
+  html += `</div></div>`;
+  return html;
+}
+
+// ── CARDS & BLOCKS ──
+function renderCardsSection(cards) {
+  let html = `<div class="field-group">
+    <div class="field-group-title" onclick="toggleBody(this)">📋 Карточки <span style="color:#8b949e">${cards.length}</span></div>
+    <div class="field-group-body">`;
+
+  if (cards.length === 0) {
+    html += `<div style="color:#f85149">Нет карточек</div>`;
+  } else {
+    cards.forEach((card, i) => {
+      const blocks = card.zones?.blocks || [];
+      const blockIntents = [...new Set(blocks.map(b => b.intent || b.intents?.[0] || '?'))];
+      html += `<div class="block-item">
+        <div style="display:flex;justify-content:space-between">
+          <strong>${card.title}</strong>
+          <span style="color:#8b949e;font-size:10px">stage: ${card.stage || '—'}</span>
+        </div>
+        <div style="margin-top:4px;font-size:10px;color:#8b949e">
+          ${blocks.length} блоков · интенты: ${blockIntents.join(', ')}
+        </div>
+        <div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:2px">
+          ${blocks.map(b => `<span class="tag tag-gray">${b.type}${b.intent ? ' ['+b.intent+']' : ''}${b.intents ? ' ['+b.intents.join('+')+']' : ''}</span>`).join(' ')}
+        </div>
+      </div>`;
+    });
+  }
+
+  html += `</div></div>`;
+  return html;
+}
+
+// ── VERBS ──
+function renderVerbs(verbs) {
+  let html = `<div class="field-group">
+    <div class="field-group-title" onclick="toggleBody(this)">🔤 Глаголы (из MD)</div>
+    <div class="field-group-body">`;
+
+  if (verbs.length === 0) {
+    html += `<div style="color:#8b949e">—</div>`;
+  } else {
+    verbs.forEach(v => {
+      const color = VERB_COLORS[v] || '#8b949e';
+      html += `<span class="tag" style="background:${color}22;color:${color}">${v}</span> `;
+    });
+  }
+
+  html += `</div></div>`;
+  return html;
+}
+
+// ── GAP ANALYSIS ──
+function renderGapAnalysis(p, rawMd, cardCount, blockCount) {
+  let html = `<div class="field-group">
+    <div class="field-group-title" onclick="toggleBody(this)" style="color:#d29922">🔍 Gap Analysis</div>
+    <div class="field-group-body">`;
+
+  const gaps = [];
+
+  // Card coverage (subfiles vs cards generated)
+  const subfileCount = rawMd.subfiles.length;
+  if (subfileCount > 0) {
+    if (cardCount === subfileCount) {
+      gaps.push({ severity: 'ok', title: 'Подфайл = карточка', detail: `Все ${subfileCount} подфайлов стали карточками. Каждый подфайл спарсен с блоками.` });
+    } else if (cardCount < subfileCount) {
+      gaps.push({ severity: 'error', title: 'Потеря контента', detail: `${subfileCount} подфайлов, сгенерировано только ${cardCount} карточек (потеряно ${subfileCount - cardCount})` });
+    } else {
+      gaps.push({ severity: 'ok', title: 'Покрытие', detail: `${cardCount} карточек (включая H2-секции) из ${subfileCount} подфайлов` });
+    }
+  } else if (rawMd.h2Count > 0) {
+    if (cardCount >= rawMd.h2Count) {
+      gaps.push({ severity: 'ok', title: 'Базовое покрытие', detail: `${cardCount} карточек из ${rawMd.h2Count} H2-секций` });
+    } else {
+      gaps.push({ severity: 'error', title: 'Потеря контента', detail: `${rawMd.h2Count} H2-секций в MD, сгенерировано только ${cardCount} карточек (потеряно ${rawMd.h2Count - cardCount})` });
+    }
+  } else if (cardCount >= 1) {
+    gaps.push({ severity: 'ok', title: 'Базовое покрытие', detail: `${cardCount} карточек` });
+  } else {
+    gaps.push({ severity: 'warning', title: 'Нет карточек', detail: 'Не сгенерировано ни одной карточки' });
+  }
+
+  // Problem IDs
+  if ((p.problemIds || []).length === 0) {
+    gaps.push({ severity: 'warning', title: 'Проблемы не привязаны', detail: 'Нет problemIds. В MD есть ошибки/проблемы, но они не идентифицированы.' });
+  } else {
+    gaps.push({ severity: 'ok', title: 'Проблемы', detail: (p.problemIds || []).join(', ') });
+  }
+
+  // Subfiles not covered — normalise hyphens/spaces for matching
+  const normalise = s => s.toLowerCase().replace(/[-_\s]+/g, '');
+  const coveredSubtopics = (p.cards || []).map(c => normalise(c.title));
+  const uncovered = rawMd.subfiles.filter(sf => !coveredSubtopics.some(ct => normalise(sf.replace(/\.md$/, '')).includes(ct) || ct.includes(normalise(sf.replace(/\.md$/, '')))));
+  if (uncovered.length > 0) {
+    gaps.push({ severity: 'warning', title: 'Неструктурированные подтемы', detail: uncovered.length + ' подфайлов не отражены в карточках: ' + uncovered.slice(0, 4).join(', ') + (uncovered.length > 4 ? '...' : '') });
+  }
+
+  // Entity count
+  if ((p.entityIds || []).length < 3) {
+    gaps.push({ severity: 'warning', title: 'Мало сущностей', detail: `Всего ${p.entityIds?.length || 0} сущностей. Ожидается минимум 3 для модуля Заявки.` });
+  } else {
+    gaps.push({ severity: 'ok', title: 'Сущности', detail: `${p.entityIds?.length || 0} сущностей` });
+  }
+
+  // Block diversity
+  const blockTypes = new Set();
+  (p.cards || []).forEach(c => (c.zones?.blocks || []).forEach(b => blockTypes.add(b.type)));
+  const availableTypes = ['text','checklist','steps','warning','storehouse_action','note','info','success','faq','table','verification','problem_card','media','question'];
+  if (blockTypes.size <= 1) {
+    gaps.push({ severity: 'warning', title: 'Однотипные блоки', detail: `Используется только ${[...blockTypes].join(', ')}. Доступно ${availableTypes.length} типов.` });
+  } else {
+    const diversity = blockTypes.size >= 3 ? 'ok' : 'warning';
+    gaps.push({ severity: diversity, title: 'Типы блоков', detail: [...blockTypes].join(', ') });
+  }
+
+  for (const gap of gaps) {
+    const cls = gap.severity === 'error' ? 'gap-error' : gap.severity === 'warning' ? 'gap-warning' : 'gap-ok';
+    html += `<div class="gap-highlight ${cls}">
+      <div class="gap-title">${gap.severity === 'error' ? '🔴' : gap.severity === 'warning' ? '🟡' : '🟢'} ${gap.title}</div>
+      <div class="gap-detail">${gap.detail}</div>
+    </div>`;
+  }
+
+  html += `</div></div>`;
+  return html;
+}
+
+// ── UTILITIES ──
+function toggleBody(el) {
+  const body = el.nextElementSibling;
+  if (body) body.classList.toggle('collapsed');
+}
+</script>
+</body>
+</html>

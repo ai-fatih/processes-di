@@ -1,0 +1,626 @@
+{
+  "id": "9798993",
+  "type": "page",
+  "status": "current",
+  "title": "Калькуляция и складской учет",
+  "version": {
+    "by": {
+      "type": "known",
+      "username": "t.gubanova",
+      "userKey": "ff8081818ed8224c018fe2357f7e0001",
+      "profilePicture": {
+        "path": "/download/attachments/114230801/user-avatar",
+        "width": 48,
+        "height": 48,
+        "isDefault": false
+      },
+      "displayName": "Tatyana Gubanova",
+      "_links": {
+        "self": "https://docs.rkeeper.ru/rest/api/user?key=ff8081818ed8224c018fe2357f7e0001"
+      },
+      "_expandable": {
+        "status": ""
+      }
+    },
+    "when": "2024-12-27T16:14:45.461+03:00",
+    "message": "",
+    "number": 8,
+    "minorEdit": false,
+    "hidden": false,
+    "_links": {
+      "self": "https://docs.rkeeper.ru/rest/experimental/content/9798993/version/8"
+    },
+    "_expandable": {
+      "content": "/rest/api/content/9798993"
+    }
+  },
+  "ancestors": [
+    {
+      "id": "1146986",
+      "type": "page",
+      "status": "current",
+      "title": "StoreHouse Pro",
+      "position": 0,
+      "extensions": {
+        "position": 0
+      },
+      "_links": {
+        "webui": "/spaces/SH5/pages/1146986/StoreHouse+Pro",
+        "edit": "/pages/resumedraft.action?draftId=1146986",
+        "tinyui": "/x/aoAR",
+        "self": "https://docs.rkeeper.ru/rest/api/content/1146986"
+      },
+      "_expandable": {
+        "container": "/rest/api/space/SH5",
+        "metadata": "",
+        "operations": "",
+        "children": "/rest/api/content/1146986/child",
+        "restrictions": "/rest/api/content/1146986/restriction/byOperation",
+        "history": "/rest/api/content/1146986/history",
+        "ancestors": "",
+        "body": "",
+        "version": "",
+        "descendants": "/rest/api/content/1146986/descendant",
+        "space": "/rest/api/space/SH5"
+      }
+    }
+  ],
+  "position": 1,
+  "children": {
+    "page": {
+      "results": [
+        {
+          "id": "9799052",
+          "type": "page",
+          "status": "current",
+          "title": "Предварительные соглашения",
+          "position": 0,
+          "extensions": {
+            "position": 0
+          },
+          "_links": {
+            "webui": "/spaces/SH5/pages/9799052/%D0%9F%D1%80%D0%B5%D0%B4%D0%B2%D0%B0%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5+%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%88%D0%B5%D0%BD%D0%B8%D1%8F",
+            "edit": "/pages/resumedraft.action?draftId=9799052&draftShareId=243c84fa-ff78-445e-baa5-541cc7e41058",
+            "tinyui": "/x/jIWV",
+            "self": "https://docs.rkeeper.ru/rest/api/content/9799052"
+          },
+          "_expandable": {
+            "container": "/rest/api/space/SH5",
+            "metadata": "",
+            "operations": "",
+            "children": "/rest/api/content/9799052/child",
+            "restrictions": "/rest/api/content/9799052/restriction/byOperation",
+            "history": "/rest/api/content/9799052/history",
+            "ancestors": "",
+            "body": "",
+            "version": "",
+            "descendants": "/rest/api/content/9799052/descendant",
+            "space": "/rest/api/space/SH5"
+          }
+        },
+        {
+          "id": "9799394",
+          "type": "page",
+          "status": "current",
+          "title": "Схема складского учета",
+          "position": 1,
+          "extensions": {
+            "position": 1
+          },
+          "_links": {
+            "webui": "/spaces/SH5/pages/9799394/%D0%A1%D1%85%D0%B5%D0%BC%D0%B0+%D1%81%D0%BA%D0%BB%D0%B0%D0%B4%D1%81%D0%BA%D0%BE%D0%B3%D0%BE+%D1%83%D1%87%D0%B5%D1%82%D0%B0",
+            "edit": "/pages/resumedraft.action?draftId=9799394&draftShareId=5f120825-5fe8-4b04-8658-7e0569bf62e1",
+            "tinyui": "/x/4oaV",
+            "self": "https://docs.rkeeper.ru/rest/api/content/9799394"
+          },
+          "_expandable": {
+            "container": "/rest/api/space/SH5",
+            "metadata": "",
+            "operations": "",
+            "children": "/rest/api/content/9799394/child",
+            "restrictions": "/rest/api/content/9799394/restriction/byOperation",
+            "history": "/rest/api/content/9799394/history",
+            "ancestors": "",
+            "body": "",
+            "version": "",
+            "descendants": "/rest/api/content/9799394/descendant",
+            "space": "/rest/api/space/SH5"
+          }
+        },
+        {
+          "id": "9799397",
+          "type": "page",
+          "status": "current",
+          "title": "Запуск системы и ее состав",
+          "position": 2,
+          "extensions": {
+            "position": 2
+          },
+          "_links": {
+            "webui": "/spaces/SH5/pages/9799397/%D0%97%D0%B0%D0%BF%D1%83%D1%81%D0%BA+%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B+%D0%B8+%D0%B5%D0%B5+%D1%81%D0%BE%D1%81%D1%82%D0%B0%D0%B2",
+            "edit": "/pages/resumedraft.action?draftId=9799397&draftShareId=cf69afca-9bd4-4998-8e00-e376be1b4069",
+            "tinyui": "/x/5YaV",
+            "self": "https://docs.rkeeper.ru/rest/api/content/9799397"
+          },
+          "_expandable": {
+            "container": "/rest/api/space/SH5",
+            "metadata": "",
+            "operations": "",
+            "children": "/rest/api/content/9799397/child",
+            "restrictions": "/rest/api/content/9799397/restriction/byOperation",
+            "history": "/rest/api/content/9799397/history",
+            "ancestors": "",
+            "body": "",
+            "version": "",
+            "descendants": "/rest/api/content/9799397/descendant",
+            "space": "/rest/api/space/SH5"
+          }
+        },
+        {
+          "id": "9799409",
+          "type": "page",
+          "status": "current",
+          "title": "Начало работы в приложении StoreHouse Pro",
+          "position": 3,
+          "extensions": {
+            "position": 3
+          },
+          "_links": {
+            "webui": "/spaces/SH5/pages/9799409/%D0%9D%D0%B0%D1%87%D0%B0%D0%BB%D0%BE+%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B+%D0%B2+%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B8+StoreHouse+Pro",
+            "edit": "/pages/resumedraft.action?draftId=9799409&draftShareId=de4ab966-8e67-402e-a69b-cd588fa992c2",
+            "tinyui": "/x/8YaV",
+            "self": "https://docs.rkeeper.ru/rest/api/content/9799409"
+          },
+          "_expandable": {
+            "container": "/rest/api/space/SH5",
+            "metadata": "",
+            "operations": "",
+            "children": "/rest/api/content/9799409/child",
+            "restrictions": "/rest/api/content/9799409/restriction/byOperation",
+            "history": "/rest/api/content/9799409/history",
+            "ancestors": "",
+            "body": "",
+            "version": "",
+            "descendants": "/rest/api/content/9799409/descendant",
+            "space": "/rest/api/space/SH5"
+          }
+        },
+        {
+          "id": "9799412",
+          "type": "page",
+          "status": "current",
+          "title": "Обзор состава приложения",
+          "position": 4,
+          "extensions": {
+            "position": 4
+          },
+          "_links": {
+            "webui": "/spaces/SH5/pages/9799412/%D0%9E%D0%B1%D0%B7%D0%BE%D1%80+%D1%81%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%B0+%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F",
+            "edit": "/pages/resumedraft.action?draftId=9799412&draftShareId=7b18bba8-97c2-4153-ad82-92cedc4ff966",
+            "tinyui": "/x/9IaV",
+            "self": "https://docs.rkeeper.ru/rest/api/content/9799412"
+          },
+          "_expandable": {
+            "container": "/rest/api/space/SH5",
+            "metadata": "",
+            "operations": "",
+            "children": "/rest/api/content/9799412/child",
+            "restrictions": "/rest/api/content/9799412/restriction/byOperation",
+            "history": "/rest/api/content/9799412/history",
+            "ancestors": "",
+            "body": "",
+            "version": "",
+            "descendants": "/rest/api/content/9799412/descendant",
+            "space": "/rest/api/space/SH5"
+          }
+        },
+        {
+          "id": "9799425",
+          "type": "page",
+          "status": "current",
+          "title": "Словари",
+          "position": 5,
+          "extensions": {
+            "position": 5
+          },
+          "_links": {
+            "webui": "/spaces/SH5/pages/9799425/%D0%A1%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D0%B8",
+            "edit": "/pages/resumedraft.action?draftId=9799425&draftShareId=a27c6108-d45e-42e5-a37f-3b341deaa8cf",
+            "tinyui": "/x/AYeV",
+            "self": "https://docs.rkeeper.ru/rest/api/content/9799425"
+          },
+          "_expandable": {
+            "container": "/rest/api/space/SH5",
+            "metadata": "",
+            "operations": "",
+            "children": "/rest/api/content/9799425/child",
+            "restrictions": "/rest/api/content/9799425/restriction/byOperation",
+            "history": "/rest/api/content/9799425/history",
+            "ancestors": "",
+            "body": "",
+            "version": "",
+            "descendants": "/rest/api/content/9799425/descendant",
+            "space": "/rest/api/space/SH5"
+          }
+        },
+        {
+          "id": "10814655",
+          "type": "page",
+          "status": "current",
+          "title": "Документы",
+          "position": 6,
+          "extensions": {
+            "position": 6
+          },
+          "_links": {
+            "webui": "/spaces/SH5/pages/10814655/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B",
+            "edit": "/pages/resumedraft.action?draftId=10814655",
+            "tinyui": "/x/vwSl",
+            "self": "https://docs.rkeeper.ru/rest/api/content/10814655"
+          },
+          "_expandable": {
+            "container": "/rest/api/space/SH5",
+            "metadata": "",
+            "operations": "",
+            "children": "/rest/api/content/10814655/child",
+            "restrictions": "/rest/api/content/10814655/restriction/byOperation",
+            "history": "/rest/api/content/10814655/history",
+            "ancestors": "",
+            "body": "",
+            "version": "",
+            "descendants": "/rest/api/content/10814655/descendant",
+            "space": "/rest/api/space/SH5"
+          }
+        },
+        {
+          "id": "10814946",
+          "type": "page",
+          "status": "current",
+          "title": "Заявки",
+          "position": 7,
+          "extensions": {
+            "position": 7
+          },
+          "_links": {
+            "webui": "/spaces/SH5/pages/10814946/%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B8",
+            "edit": "/pages/resumedraft.action?draftId=10814946",
+            "tinyui": "/x/4gWl",
+            "self": "https://docs.rkeeper.ru/rest/api/content/10814946"
+          },
+          "_expandable": {
+            "container": "/rest/api/space/SH5",
+            "metadata": "",
+            "operations": "",
+            "children": "/rest/api/content/10814946/child",
+            "restrictions": "/rest/api/content/10814946/restriction/byOperation",
+            "history": "/rest/api/content/10814946/history",
+            "ancestors": "",
+            "body": "",
+            "version": "",
+            "descendants": "/rest/api/content/10814946/descendant",
+            "space": "/rest/api/space/SH5"
+          }
+        },
+        {
+          "id": "10815107",
+          "type": "page",
+          "status": "current",
+          "title": "ЕГАИС",
+          "position": 8,
+          "extensions": {
+            "position": 8
+          },
+          "_links": {
+            "webui": "/spaces/SH5/pages/10815107/%D0%95%D0%93%D0%90%D0%98%D0%A1",
+            "edit": "/pages/resumedraft.action?draftId=10815107",
+            "tinyui": "/x/gwal",
+            "self": "https://docs.rkeeper.ru/rest/api/content/10815107"
+          },
+          "_expandable": {
+            "container": "/rest/api/space/SH5",
+            "metadata": "",
+            "operations": "",
+            "children": "/rest/api/content/10815107/child",
+            "restrictions": "/rest/api/content/10815107/restriction/byOperation",
+            "history": "/rest/api/content/10815107/history",
+            "ancestors": "",
+            "body": "",
+            "version": "",
+            "descendants": "/rest/api/content/10815107/descendant",
+            "space": "/rest/api/space/SH5"
+          }
+        },
+        {
+          "id": "10815637",
+          "type": "page",
+          "status": "current",
+          "title": "ВЕТИС",
+          "position": 9,
+          "extensions": {
+            "position": 9
+          },
+          "_links": {
+            "webui": "/spaces/SH5/pages/10815637/%D0%92%D0%95%D0%A2%D0%98%D0%A1",
+            "edit": "/pages/resumedraft.action?draftId=10815637",
+            "tinyui": "/x/lQil",
+            "self": "https://docs.rkeeper.ru/rest/api/content/10815637"
+          },
+          "_expandable": {
+            "container": "/rest/api/space/SH5",
+            "metadata": "",
+            "operations": "",
+            "children": "/rest/api/content/10815637/child",
+            "restrictions": "/rest/api/content/10815637/restriction/byOperation",
+            "history": "/rest/api/content/10815637/history",
+            "ancestors": "",
+            "body": "",
+            "version": "",
+            "descendants": "/rest/api/content/10815637/descendant",
+            "space": "/rest/api/space/SH5"
+          }
+        },
+        {
+          "id": "47644907",
+          "type": "page",
+          "status": "current",
+          "title": "Электронный документооборот",
+          "position": 10,
+          "extensions": {
+            "position": 10
+          },
+          "_links": {
+            "webui": "/spaces/SH5/pages/47644907/%D0%AD%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9+%D0%B4%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%BE%D0%B1%D0%BE%D1%80%D0%BE%D1%82",
+            "edit": "/pages/resumedraft.action?draftId=47644907",
+            "tinyui": "/x/6wDXAg",
+            "self": "https://docs.rkeeper.ru/rest/api/content/47644907"
+          },
+          "_expandable": {
+            "container": "/rest/api/space/SH5",
+            "metadata": "",
+            "operations": "",
+            "children": "/rest/api/content/47644907/child",
+            "restrictions": "/rest/api/content/47644907/restriction/byOperation",
+            "history": "/rest/api/content/47644907/history",
+            "ancestors": "",
+            "body": "",
+            "version": "",
+            "descendants": "/rest/api/content/47644907/descendant",
+            "space": "/rest/api/space/SH5"
+          }
+        },
+        {
+          "id": "27841510",
+          "type": "page",
+          "status": "current",
+          "title": "Логистика",
+          "position": 11,
+          "extensions": {
+            "position": 11
+          },
+          "_links": {
+            "webui": "/spaces/SH5/pages/27841510/%D0%9B%D0%BE%D0%B3%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0",
+            "edit": "/pages/resumedraft.action?draftId=27841510",
+            "tinyui": "/x/5tOoAQ",
+            "self": "https://docs.rkeeper.ru/rest/api/content/27841510"
+          },
+          "_expandable": {
+            "container": "/rest/api/space/SH5",
+            "metadata": "",
+            "operations": "",
+            "children": "/rest/api/content/27841510/child",
+            "restrictions": "/rest/api/content/27841510/restriction/byOperation",
+            "history": "/rest/api/content/27841510/history",
+            "ancestors": "",
+            "body": "",
+            "version": "",
+            "descendants": "/rest/api/content/27841510/descendant",
+            "space": "/rest/api/space/SH5"
+          }
+        },
+        {
+          "id": "10815772",
+          "type": "page",
+          "status": "current",
+          "title": "Отчеты",
+          "position": 13,
+          "extensions": {
+            "position": 13
+          },
+          "_links": {
+            "webui": "/spaces/SH5/pages/10815772/%D0%9E%D1%82%D1%87%D0%B5%D1%82%D1%8B",
+            "edit": "/pages/resumedraft.action?draftId=10815772",
+            "tinyui": "/x/HAml",
+            "self": "https://docs.rkeeper.ru/rest/api/content/10815772"
+          },
+          "_expandable": {
+            "container": "/rest/api/space/SH5",
+            "metadata": "",
+            "operations": "",
+            "children": "/rest/api/content/10815772/child",
+            "restrictions": "/rest/api/content/10815772/restriction/byOperation",
+            "history": "/rest/api/content/10815772/history",
+            "ancestors": "",
+            "body": "",
+            "version": "",
+            "descendants": "/rest/api/content/10815772/descendant",
+            "space": "/rest/api/space/SH5"
+          }
+        },
+        {
+          "id": "10815962",
+          "type": "page",
+          "status": "current",
+          "title": "Сервис",
+          "position": 14,
+          "extensions": {
+            "position": 14
+          },
+          "_links": {
+            "webui": "/spaces/SH5/pages/10815962/%D0%A1%D0%B5%D1%80%D0%B2%D0%B8%D1%81",
+            "edit": "/pages/resumedraft.action?draftId=10815962",
+            "tinyui": "/x/2gml",
+            "self": "https://docs.rkeeper.ru/rest/api/content/10815962"
+          },
+          "_expandable": {
+            "container": "/rest/api/space/SH5",
+            "metadata": "",
+            "operations": "",
+            "children": "/rest/api/content/10815962/child",
+            "restrictions": "/rest/api/content/10815962/restriction/byOperation",
+            "history": "/rest/api/content/10815962/history",
+            "ancestors": "",
+            "body": "",
+            "version": "",
+            "descendants": "/rest/api/content/10815962/descendant",
+            "space": "/rest/api/space/SH5"
+          }
+        },
+        {
+          "id": "10816011",
+          "type": "page",
+          "status": "current",
+          "title": "Приложение Sdbman.exe",
+          "position": 15,
+          "extensions": {
+            "position": 15
+          },
+          "_links": {
+            "webui": "/spaces/SH5/pages/10816011/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5+Sdbman.exe",
+            "edit": "/pages/resumedraft.action?draftId=10816011",
+            "tinyui": "/x/Cwql",
+            "self": "https://docs.rkeeper.ru/rest/api/content/10816011"
+          },
+          "_expandable": {
+            "container": "/rest/api/space/SH5",
+            "metadata": "",
+            "operations": "",
+            "children": "/rest/api/content/10816011/child",
+            "restrictions": "/rest/api/content/10816011/restriction/byOperation",
+            "history": "/rest/api/content/10816011/history",
+            "ancestors": "",
+            "body": "",
+            "version": "",
+            "descendants": "/rest/api/content/10816011/descendant",
+            "space": "/rest/api/space/SH5"
+          }
+        },
+        {
+          "id": "10816114",
+          "type": "page",
+          "status": "current",
+          "title": "Приложение QushMan",
+          "position": 16,
+          "extensions": {
+            "position": 16
+          },
+          "_links": {
+            "webui": "/spaces/SH5/pages/10816114/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5+QushMan",
+            "edit": "/pages/resumedraft.action?draftId=10816114",
+            "tinyui": "/x/cgql",
+            "self": "https://docs.rkeeper.ru/rest/api/content/10816114"
+          },
+          "_expandable": {
+            "container": "/rest/api/space/SH5",
+            "metadata": "",
+            "operations": "",
+            "children": "/rest/api/content/10816114/child",
+            "restrictions": "/rest/api/content/10816114/restriction/byOperation",
+            "history": "/rest/api/content/10816114/history",
+            "ancestors": "",
+            "body": "",
+            "version": "",
+            "descendants": "/rest/api/content/10816114/descendant",
+            "space": "/rest/api/space/SH5"
+          }
+        },
+        {
+          "id": "83200264",
+          "type": "page",
+          "status": "current",
+          "title": "Видео по системе",
+          "position": 17,
+          "extensions": {
+            "position": 17
+          },
+          "_links": {
+            "webui": "/spaces/SH5/pages/83200264/%D0%92%D0%B8%D0%B4%D0%B5%D0%BE+%D0%BF%D0%BE+%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B5",
+            "edit": "/pages/resumedraft.action?draftId=83200264",
+            "tinyui": "/x/CIn1B",
+            "self": "https://docs.rkeeper.ru/rest/api/content/83200264"
+          },
+          "_expandable": {
+            "container": "/rest/api/space/SH5",
+            "metadata": "",
+            "operations": "",
+            "children": "/rest/api/content/83200264/child",
+            "restrictions": "/rest/api/content/83200264/restriction/byOperation",
+            "history": "/rest/api/content/83200264/history",
+            "ancestors": "",
+            "body": "",
+            "version": "",
+            "descendants": "/rest/api/content/83200264/descendant",
+            "space": "/rest/api/space/SH5"
+          }
+        }
+      ],
+      "start": 0,
+      "limit": 25,
+      "size": 17,
+      "_links": {
+        "self": "https://docs.rkeeper.ru/rest/api/content/9798993/child/page"
+      }
+    },
+    "_links": {
+      "self": "https://docs.rkeeper.ru/rest/api/content/9798993/child"
+    },
+    "_expandable": {
+      "attachment": "/rest/api/content/9798993/child/attachment",
+      "com_k15t_scroll_scroll_platform__scroll_search_proxy_content_type": "/rest/api/content/9798993/child/com.k15t.scroll.scroll-platform:scroll-search-proxy-content-type",
+      "comment": "/rest/api/content/9798993/child/comment"
+    }
+  },
+  "body": {
+    "storage": {
+      "value": "<p><span style=\"color: rgb(23,43,77);\">r_k StoreHouse Pro</span> – это программный продукт для контроля документооборота на складе, учета производственных процессов, получения исчерпывающих отчетных данных о движении товара, количественных и суммарных остатках, совершенных хозяйственных операциях, произведенных платежах и существующих задолженностях, ведения истории взаимозачетов с поставщиками и получателями продукции.</p><p>Расчет себестоимости и списание товаров в программе производится по методу <strong>FIFO</strong>. В основе метода лежит принцип &quot;Первым пришел, первым ушел&quot; (<strong>f</strong>irst-<strong>i</strong>n-<strong>f</strong>irst-<strong>o</strong>ut): во время учета первые поступившие на склад материалы будут израсходованы в первую очередь, вторые – во вторую, и т.д.</p><p>Списание товара в системе <span style=\"color: rgb(23,43,77);\">r_k StoreHouse Pro</span> производится автоматически на основании заявок, которые формируются вручную или импортируются из кассовой части R-Keeper.</p><p>На основании первичных документов предусмотрена возможность формирования счетов-фактур и платежных документов.</p><p>Существует возможность формирования журнала бухгалтерских проводок и экспорт данных в программу 1С.</p><p>Для <span style=\"color: rgb(23,43,77);\">r_k StoreHouse Pro</span> реализован API, что позволяет организовать связь с любыми программными продуктами.</p><p>Складская система <span style=\"color: rgb(23,43,77);\">r_k StoreHouse Pro</span> включает в себя приложения: <span style=\"color: rgb(23,43,77);\">r_k SH Pro</span>, SDBMan, QushMan, Sh5Licen.</p><p>С системой r_k StoreHouse Pro могут одновременно работать несколько пользователей. В этом случае можно определить каждому пользователю необходимый уровень доступа к информации.</p><p>Складская система предназначена для кладовщиков, бухгалтеров-калькуляторов, технологов и других специалистов, работающих на предприятии.</p><p><ac:structured-macro ac:name=\"sv-pagetree\" ac:schema-version=\"1\" ac:macro-id=\"d44a9328-2655-430f-9ec9-7bc3401b5e75\"><ac:parameter ac:name=\"startDepth\">5</ac:parameter><ac:parameter ac:name=\"rootPage\"><ac:link><ri:page ri:content-title=\"@self\" /></ac:link></ac:parameter></ac:structured-macro></p>",
+      "representation": "storage",
+      "_expandable": {
+        "content": "/rest/api/content/9798993"
+      }
+    },
+    "view": {
+      "value": "<p><span style=\"color:var(--ds-text,#172b4d);\">r_k StoreHouse Pro</span> – это программный продукт для контроля документооборота на складе, учета производственных процессов, получения исчерпывающих отчетных данных о движении товара, количественных и суммарных остатках, совершенных хозяйственных операциях, произведенных платежах и существующих задолженностях, ведения истории взаимозачетов с поставщиками и получателями продукции.</p><p>Расчет себестоимости и списание товаров в программе производится по методу <strong>FIFO</strong>. В основе метода лежит принцип &quot;Первым пришел, первым ушел&quot; (<strong>f</strong>irst-<strong>i</strong>n-<strong>f</strong>irst-<strong>o</strong>ut): во время учета первые поступившие на склад материалы будут израсходованы в первую очередь, вторые – во вторую, и т.д.</p><p>Списание товара в системе <span style=\"color:var(--ds-text,#172b4d);\">r_k StoreHouse Pro</span> производится автоматически на основании заявок, которые формируются вручную или импортируются из кассовой части R-Keeper.</p><p>На основании первичных документов предусмотрена возможность формирования счетов-фактур и платежных документов.</p><p>Существует возможность формирования журнала бухгалтерских проводок и экспорт данных в программу 1С.</p><p>Для <span style=\"color:var(--ds-text,#172b4d);\">r_k StoreHouse Pro</span> реализован API, что позволяет организовать связь с любыми программными продуктами.</p><p>Складская система <span style=\"color:var(--ds-text,#172b4d);\">r_k StoreHouse Pro</span> включает в себя приложения: <span style=\"color:var(--ds-text,#172b4d);\">r_k SH Pro</span>, SDBMan, QushMan, Sh5Licen.</p><p>С системой r_k StoreHouse Pro могут одновременно работать несколько пользователей. В этом случае можно определить каждому пользователю необходимый уровень доступа к информации.</p><p>Складская система предназначена для кладовщиков, бухгалтеров-калькуляторов, технологов и других специалистов, работающих на предприятии.</p><p><div class=\"conf-macro output-block\" data-hasbody=\"false\" data-macro-name=\"sv-pagetree\"><div class=\"sv-spinner sv-pagetree-loader\"></div>\n\n<div class=\"sv-pagetree \" data-root-scroll-page-id=\"7F00010101778274C3454F2173B7B686\" data-root-page-id=\"9798993\" data-space-key=\"SH5\" data-version-id=\"current\" data-variant-id=\"all\" data-language-key=\"en\" data-expanded-scroll-page-id=\"7F00010101778274C3454F2173B7B686\" data-expanded-page-id=\"9798993\" data-is-show-unavailable-pages=\"true\" data-is-remember-tree-state=\"true\" data-sort-by=\"position\" data-reverse-order=\"false\" data-start-depth=\"5\" data-is-show-toplevel=\"false\" data-is-show-unavailable=\"true\" data-scroll-to-expanded-page=\"false\">\n    <div class=\"error\" style=\"clear: both;\"></div>\n    <ul class=\"children\"></ul>\n</div>\n</div></p>",
+      "representation": "storage",
+      "_expandable": {
+        "webresource": "",
+        "content": "/rest/api/content/9798993"
+      }
+    },
+    "_expandable": {
+      "editor": "",
+      "export_view": "",
+      "styled_view": "",
+      "anonymous_export_view": ""
+    }
+  },
+  "extensions": {
+    "position": 1
+  },
+  "_links": {
+    "webui": "/spaces/SH5/pages/9798993/%D0%9A%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F+%D0%B8+%D1%81%D0%BA%D0%BB%D0%B0%D0%B4%D1%81%D0%BA%D0%BE%D0%B9+%D1%83%D1%87%D0%B5%D1%82",
+    "edit": "/pages/resumedraft.action?draftId=9798993&draftShareId=d64d492e-7966-4f2d-9e69-5e3a8fa64ff7",
+    "tinyui": "/x/UYWV",
+    "collection": "/rest/api/content",
+    "base": "https://docs.rkeeper.ru",
+    "context": "",
+    "self": "https://docs.rkeeper.ru/rest/api/content/9798993"
+  },
+  "_expandable": {
+    "container": "/rest/api/space/SH5",
+    "metadata": "",
+    "operations": "",
+    "restrictions": "/rest/api/content/9798993/restriction/byOperation",
+    "history": "/rest/api/content/9798993/history",
+    "descendants": "/rest/api/content/9798993/descendant",
+    "space": "/rest/api/space/SH5"
+  }
+}

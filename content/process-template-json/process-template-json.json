@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Process Import Template",
+  "description": "Официальный шаблон для пакетного создания процессов (bulk-import).",
+  "version": "3.0.0",
+
+  "structure": {
+    "groups": ["meta", "search", "matrix", "flow", "cards"],
+    "meta": "meta.title, meta.description, meta.level, meta.software, meta.completionChecklist, meta.status",
+    "search": "search.tags, search.keywords, search.semantic",
+    "matrix": "canonicalId, programId, goalId, subgoalId, entityIds, problemIds, entryTriggers, blockingConditions, searchableTerms, aiQuestions, priority, prerequisites, relatedProcessIds",
+    "flow": "flow.stages[].id|title|icon|color, flow.transitions[].from|to|on, flow.entryPoints[].intent|query|stage",
+    "cards": "Массив карточек с zones.blocks для контента"
+  },
+
+  "example": [
+    {
+      "meta": {
+        "title": "Обработка заявки (Списание)",
+        "description": "Автоматическое создание документов списания на основе заявки.",
+        "level": "basic",
+        "software": {
+          "productId": "storehouse",
+          "versionIds": [],
+          "categoryIds": ["requests"]
+        },
+        "completionChecklist": [
+          "Проверил активность заявки",
+          "Заполнил подразделение",
+          "Запустил обработку"
+        ]
+      },
+      "search": {
+        "tags": ["заявка", "списание", "обработка"],
+        "keywords": ["обработка заявки", "списание"]
+      },
+      "canonicalId": "storehouse.requests.process.request",
+      "programId": "storehouse",
+      "goalId": "goal-process",
+      "entityIds": ["request", "department", "invoice"],
+      "problemIds": ["problem-negative-stock"],
+      "entryTriggers": ["активная заявка готова к обработке"],
+      "blockingConditions": ["заявка неактивна", "закрыт период"],
+      "searchableTerms": ["как обработать заявку", "провести списание"],
+      "aiQuestions": ["Почему не обрабатывается заявка?"],
+      "priority": "P0",
+      "relatedProcessIds": [],
+      "cards": [
+        {
+          "title": "Подготовка к обработке",
+          "description": "Проверка готовности заявки",
+          "icon": "ClipboardList",
+          "color": "indigo",
+          "required": true,
+          "blocks": [
+            {
+              "type": "text",
+              "title": "Проверка активности",
+              "description": "Убедитесь, что установлен флаг «Активная» в заголовке заявки."
+            },
+            {
+              "type": "warning",
+              "title": "Обязательно",
+              "description": "Перед обработкой запустите «Предполагаемый расход».",
+              "severity": "warning"
+            },
+            {
+              "type": "checklist",
+              "items": [
+                { "text": "Заявка активна", "checked": false },
+                { "text": "Подразделение заполнено", "checked": false }
+              ]
+            },
+            {
+              "type": "note",
+              "title": "Совет",
+              "content": "Используйте горячие клавиши Ctrl+Shift+P для быстрого доступа"
+            },
+            {
+              "type": "info",
+              "title": "Формат canonicalId",
+              "content": "programId.section.action — например storehouse.requests.process"
+            }
+          ]
+        },
+        {
+          "title": "Результат обработки",
+          "description": "Проверка созданных документов",
+          "icon": "CheckCircle",
+          "color": "green",
+          "completionRequired": true,
+          "blocks": [
+            {
+              "type": "success",
+              "title": "Готово",
+              "content": "Документы созданы. Проверьте проводки."
+            },
+            {
+              "type": "steps",
+              "steps": [
+                { "id": "step-1", "title": "Открыть заявку", "description": "Найти заявку в списке" },
+                { "id": "step-2", "title": "Запустить обработку", "description": "Выбрать пункт меню" }
+              ]
+            },
+            {
+              "type": "faq",
+              "items": [
+                { "question": "Что делать если минус?", "answer": "Проверить остатки и комплект" }
+              ]
+            },
+            {
+              "type": "table",
+              "headers": ["Тип", "Документ", "Статус"],
+              "rows": [
+                ["Расходная", "Накладная", "Активна"],
+                ["Маршрутная", "Карта", "Не активна"]
+              ]
+            },
+            {
+              "type": "storehouse_action",
+              "action": "Провести документ",
+              "details": "Активировать созданные накладные"
+            },
+            {
+              "type": "verification",
+              "title": "Проверка перед завершением",
+              "items": [
+                { "id": "check-1", "text": "Документы созданы", "required": true },
+                { "id": "check-2", "text": "Остатки верны", "required": false }
+              ]
+            },
+            {
+              "type": "problem_card",
+              "problemId": "problem-negative-stock",
+              "title": "Отрицательный остаток",
+              "description": "Товара нет на складе",
+              "symptoms": ["Красная подсветка", "Ошибка при списании"]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+
+  "field_reference": {
+    "meta_group": {
+      "title": "REQUIRED — Название процесса (max 200 символов)",
+      "description": "Описание процесса",
+      "level": "REQUIRED — basic|intermediate|advanced|expert",
+      "software": "Объект: { productId, versionIds[], categoryIds[] }",
+      "status": "draft|review|published (по умолчанию draft)",
+      "completionChecklist": "Массив строк — чек-лист завершения",
+      "estimatedDuration": "Оценочное время (по умолчанию 0)",
+      "featured": "boolean (по умолчанию false)",
+      "archived": "boolean (по умолчанию false)"
+    },
+    "search_group": {
+      "tags": "Массив тегов для фильтрации",
+      "keywords": "Массив ключевых слов",
+      "semantic": "Массив семантических меток",
+      "popularity": "Число (по умолчанию 0)",
+      "searchableText": "Строка поискового индекса"
+    },
+    "matrix_group": {
+      "canonicalId": "ID процесса — формат: programId.module.action",
+      "programId": "по умолчанию: storehouse",
+      "goalId": "ID цели процесса",
+      "subgoalId": "ID подцели",
+      "entityIds": "Сущности: request, department, invoice...",
+      "problemIds": "Проблемы: problem-negative-stock...",
+      "entryTriggers": "Триггеры входа",
+      "blockingConditions": "Условия блокировки",
+      "searchableTerms": "Поисковые фразы",
+      "aiQuestions": "Вопросы для AI-проверки знаний",
+      "priority": "P0|P1|P2|P3",
+      "prerequisites": "Массив ID предварительных процессов",
+      "relatedProcessIds": "Массив ID связанных процессов"
+    },
+    "cards_group": {
+      "title": "Название шага",
+      "description": "Описание шага",
+      "icon": "lucide-react имя иконки (List, ClipboardList, Play, CheckCircle...)",
+      "color": "indigo|green|blue|amber|red|purple|emerald|pink|orange|cyan",
+      "required": "boolean — обязательна ли карточка",
+      "completionRequired": "boolean — обязательна для завершения процесса",
+      "blocks": {
+        "text": "{ type, title, description }",
+        "warning": "{ type, title, description, severity: info|warning|danger }",
+        "note": "{ type, title?, content }",
+        "success": "{ type, title?, content }",
+        "info": "{ type, title?, content }",
+        "checklist": "{ type, items: [{ text, checked }] }",
+        "question": "{ type, question, options[], correctIndex }",
+        "media": "{ type, media: { url, caption } }",
+        "steps": "{ type, steps: [{ id, title, description }] }",
+        "faq": "{ type, items: [{ question, answer }] }",
+        "table": "{ type, headers[], rows[][] }",
+        "storehouse_action": "{ type, action, details }",
+        "verification": "{ type, title, items: [{ id, text, required }] }",
+        "problem_card": "{ type, problemId, title, description, symptoms[] }"
+      }
+    },
+    "flow_group": {
+      "stages": "Массив этапов жизненного цикла: { id, title, icon, color }",
+      "transitions": "Массив переходов между этапами: { from, to, on (условие) }",
+      "entryPoints": "Точки входа для разных типов запросов: { intent (info|howto|error|navigation), query, stage }"
+    },
+    "auto_generated": {
+      "id": "генерируется: {slug}-{uuid}",
+      "slug": "генерируется из meta.title",
+      "search.searchableText": "авто-индекс",
+      "search.popularity": "по умолчанию 0"
+    }
+  },
+
+  "validation_rules": {
+    "meta.title": "min 1, max 200 символов",
+    "meta.level": "enum: basic|intermediate|advanced|expert",
+    "cards": "min 1 карточка",
+    "priority": "enum: P0|P1|P2|P3"
+  }
+}

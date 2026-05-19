@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>План документирования — StoreHouse Pro</title>
+<style>
+:root {
+  --done: #16a34a; --done-bg: #dcfce7;
+  --inprogress: #ca8a04; --inprogress-bg: #fef9c3;
+  --pending: #6b7280; --pending-bg: #f3f4f6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; color: #1e293b; padding: 24px; }
+.container { max-width: 960px; margin: 0 auto; }
+h1 { font-size: 1.5rem; margin-bottom: 4px; }
+.subtitle { color: #64748b; font-size: 0.875rem; margin-bottom: 20px; }
+
+/* toolbar */
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.btn { padding: 8px 16px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; cursor: pointer; font-size: 0.875rem; transition: all 0.15s; }
+.btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+.btn-primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+.btn-primary:hover { background: #1d4ed8; }
+.btn-danger { background: #ef4444; color: #fff; border-color: #ef4444; }
+.btn-danger:hover { background: #dc2626; }
+.toast { position: fixed; bottom: 24px; right: 24px; background: #1e293b; color: #fff; padding: 12px 20px; border-radius: 8px; font-size: 0.875rem; opacity: 0; transform: translateY(12px); transition: all 0.3s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* section */
+.section { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 16px; overflow: hidden; }
+.section-header { padding: 14px 18px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+.section-header:hover { background: #f8fafc; }
+.section-header h2 { font-size: 1.05rem; font-weight: 600; }
+.section-desc { font-size: 0.8rem; color: #64748b; margin-top: 2px; }
+.section-stats { font-size: 0.75rem; display: flex; gap: 8px; align-items: center; }
+.stat { padding: 2px 8px; border-radius: 10px; font-weight: 500; }
+.stat-done { background: var(--done-bg); color: var(--done); }
+.stat-inprogress { background: var(--inprogress-bg); color: var(--inprogress); }
+.stat-pending { background: var(--pending-bg); color: var(--pending); }
+.section-arrow { font-size: 0.75rem; color: #94a3b8; transition: transform 0.2s; margin-left: 12px; }
+.section-arrow.open { transform: rotate(90deg); }
+.section-body { border-top: 1px solid #e2e8f0; }
+.section-body.collapsed { display: none; }
+
+/* items */
+.items { list-style: none; }
+.item { display: flex; align-items: center; gap: 10px; padding: 10px 18px; border-bottom: 1px solid #f1f5f9; transition: background 0.1s; }
+.item:last-child { border-bottom: none; }
+.item:hover { background: #f8fafc; }
+.item-icon { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.item-icon.done { background: var(--done); }
+.item-icon.in-progress { background: var(--inprogress); }
+.item-icon.pending { background: var(--pending); }
+.item-title { flex: 1; font-size: 0.9rem; }
+.item-files { font-size: 0.7rem; color: #94a3b8; margin-left: 8px; }
+.item select { font-size: 0.8rem; padding: 4px 8px; border: 1px solid #d1d5db; border-radius: 5px; background: #fff; cursor: pointer; flex-shrink: 0; }
+
+/* legend */
+.legend { display: flex; gap: 16px; margin-bottom: 16px; font-size: 0.8rem; }
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+@media (max-width: 640px) {
+  body { padding: 12px; }
+  .item { flex-wrap: wrap; }
+  .item select { width: 100%; margin-top: 4px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>План документирования StoreHouse Pro</h1>
+  <p class="subtitle">Список процессов и инструкций для документирования. Статусы сохраняются в браузере.</p>
+
+  <div class="legend">
+    <span class="legend-item"><span class="legend-dot" style="background:var(--done)"></span> Done</span>
+    <span class="legend-item"><span class="legend-dot" style="background:var(--inprogress)"></span> In progress</span>
+    <span class="legend-item"><span class="legend-dot" style="background:var(--pending)"></span> Pending</span>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn btn-primary" onclick="downloadJSON()">Скачать JSON</button>
+    <button class="btn btn-danger" onclick="resetToDefaults()">Сбросить статусы</button>
+  </div>
+
+  <div id="app"></div>
+  <div id="toast" class="toast"></div>
+</div>
+
+<script>
+const DATA = {"sections":[{"name":"Словари","description":"Базовые справочники системы","items":[{"id":"dict-products","title":"Словарь Товары","status":"done","files":["словарь-товары/","instructions-dictionaries.json"]},{"id":"dict-product-groups","title":"Словарь Товарные группы","status":"done","files":["словарь-товарные-группы/","instructions-dictionaries.json"]},{"id":"dict-kits","title":"Словарь Комплекты","status":"done","files":["словарь-комплекты/","instructions-dictionaries.json"]},{"id":"dict-interchangeable","title":"Словарь Взаимозаменяемые товары","status":"done","files":["словарь-взаимозаменяемые-товары/","instructions-dictionaries.json"]},{"id":"dict-units","title":"Словарь Единицы измерения","status":"done","files":["словарь-единицы-измерения/","instructions-dictionaries.json"]},{"id":"dict-correspondents","title":"Словарь Корреспонденты","status":"done","files":["словарь-корреспонденты/","instructions-dictionaries.json"]},{"id":"dict-departments","title":"Словарь Подразделения","status":"done","files":["словарь-подразделения/","instructions-dictionaries.json"]},{"id":"dict-enterprises","title":"Словарь Предприятия","status":"done","files":["словарь-предприятия/","instructions-dictionaries.json"]},{"id":"dict-legal-entities","title":"Словарь Юридические лица","status":"done","files":["словарь-юридические-лица/","instructions-dictionaries.json"]}]},{"name":"Заявки","description":"Все типы заявок, их создание и обработка","items":[{"id":"requests-overview","title":"Обзор заявок (типы, обработка, документы)","status":"done","files":["заявки/заявки.md","instructions-requests.json"]},{"id":"requests-create","title":"Создание заявки вручную","status":"done","files":["заявки/заявки/создание-заявки-вручную.md"]},{"id":"requests-external","title":"Внешняя заявка (создание, заполнение, контекстное меню)","status":"done","files":["instructions-requests.json"]},{"id":"requests-return","title":"Возврат","status":"done","files":["заявки/заявки/возврат.md"]},{"id":"requests-internal","title":"Внутренняя заявка","status":"done","files":[]},{"id":"requests-child","title":"Дочерняя заявка","status":"done","files":["instructions-requests.json"]},{"id":"requests-imported","title":"Импортированные заявки","status":"done","files":["заявки/заявки/импортированные-заявки.md"]},{"id":"requests-processing","title":"Обработка заявок","status":"done","files":["заявки/заявки/обработка-заявок.md","instructions-requests.json"]},{"id":"requests-list","title":"Список заявок","status":"done","files":["заявки/заявки/список-заявок.md"]},{"id":"requests-edit","title":"Редактирование заявки","status":"done","files":["заявки/заявки/редактирование-заявки.md"]},{"id":"requests-delete","title":"Удаление заявки","status":"done","files":["заявки/заявки/удаление-заявки.md"]},{"id":"requests-clone","title":"Клонирование заявки","status":"done","files":["заявки/заявки/клонирование-заявки.md"]},{"id":"requests-tree","title":"Работа с деревом заявок","status":"done","files":["заявки/заявки/работа-с-деревом-заявок.md"]},{"id":"requests-history","title":"История по заявке","status":"done","files":["заявки/заявки/история-по-заявке.md"]},{"id":"requests-production-plan","title":"План производства и снабжения","status":"done","files":["заявки/заявки/план-производства-снабжения.md"]},{"id":"requests-calculate-receipt","title":"Рассчитать необходимый приход для группы заявок","status":"done","files":["заявки/заявки/рассчитать-необходимый-приход-для-группы-заявок.md"]},{"id":"requests-semi-finished","title":"Производство и списание полуфабрикатов","status":"done","files":["заявки/заявки/производство-и-списание-полуфабрикатов.md"]},{"id":"requests-calorie","title":"Отчет калорийность заявки","status":"done","files":["заявки/заявки/отчет-калорийность-заявки.md"]},{"id":"requests-request-for-plan","title":"Заявка для плана производства","status":"done","files":["заявки/заявки/заявка-для-плана-производства.md"]}]},{"name":"Документы","description":"Типы накладных и документов движения товаров","items":[{"id":"docs-overview","title":"Обзор документов (типы, себестоимость, статусы)","status":"pending","files":["документы/документы.md"]},{"id":"docs-incoming","title":"Приходная накладная","status":"pending","files":[]},{"id":"docs-outgoing","title":"Расходная накладная","status":"pending","files":[]},{"id":"docs-internal-transfer","title":"Внутреннее перемещение","status":"pending","files":[]},{"id":"docs-internal-sale","title":"Внутренняя продажа","status":"pending","files":[]},{"id":"docs-reconciliation","title":"Сличительная ведомость","status":"done","files":["instructions-inventory-reconciliation.json"]},{"id":"docs-kitting","title":"Комплектация (см. Себестоимость → Комплектация)","status":"done","files":["instructions-cost.json"]},{"id":"docs-dekitting","title":"Декомплектация (см. Себестоимость → Декомплектация)","status":"done","files":["instructions-cost.json"]},{"id":"docs-processing-act","title":"Акт переработки (см. Себестоимость → Акт переработки)","status":"done","files":["instructions-cost.json"]},{"id":"docs-customer-return","title":"Возврат товара покупателем (см. Себестоимость → Возвраты)","status":"done","files":["instructions-cost.json"]},{"id":"docs-supplier-return","title":"Возврат товара поставщику (см. Себестоимость → Возвраты)","status":"done","files":["instructions-cost.json"]},{"id":"docs-writeoff","title":"Списание товара","status":"pending","files":[]}]},{"name":"Себестоимость","description":"Методы расчета себестоимости, документы, отчеты, интеграции","items":[{"id":"cost-overview","title":"Обзор системы себестоимости (концепция, сущности, FIFO)","status":"done","files":["instructions-cost.json"]},{"id":"cost-fifo","title":"Метод FIFO — подробно (принцип, примеры, задним числом)","status":"done","files":["instructions-cost.json"]},{"id":"cost-alternative-methods","title":"Альтернативные методы (последний приход, средневзвешенная, LIFO, SH.INI)","status":"done","files":["instructions-cost.json"]},{"id":"cost-incoming","title":"Себестоимость при приходе (накладные, прейскуранты, права)","status":"done","files":["instructions-cost.json"]},{"id":"cost-outgoing","title":"Себестоимость при расходе (FIFO, списание по себестоимости, коэффициент)","status":"done","files":["instructions-cost.json"]},{"id":"cost-kitting","title":"Себестоимость в комплектации (ингредиенты, версии комплекта)","status":"done","files":["instructions-cost.json"]},{"id":"cost-dekitting","title":"Себестоимость в декомплектации (% распределения)","status":"done","files":["instructions-cost.json"]},{"id":"cost-processing-act","title":"Себестоимость в акте переработки (расход/приход)","status":"done","files":["instructions-cost.json"]},{"id":"cost-returns","title":"Себестоимость в возвратах (поставщику, от покупателя)","status":"done","files":["instructions-cost.json"]},{"id":"cost-transfer","title":"Себестоимость во внутреннем перемещении и продаже","status":"done","files":["instructions-cost.json"]},{"id":"cost-inventory","title":"Себестоимость в сличительной ведомости","status":"done","files":["instructions-cost.json"]},{"id":"cost-report-chain","title":"Отчет «Формирование себестоимости» (цепочка документов)","status":"done","files":["instructions-cost.json"]},{"id":"cost-report-dynamics","title":"Отчет «Динамика изменения себестоимости»","status":"done","files":["instructions-cost.json"]},{"id":"cost-reports","title":"Себестоимость в отчетах (остатки, производство, комплекты, прогноз)","status":"done","files":["instructions-cost.json"]},{"id":"cost-integration","title":"Себестоимость в интеграции с 1С и ЕГАИС","status":"done","files":["instructions-cost.json"]},{"id":"cost-api","title":"API GoodsPCost — программный расчет себестоимости","status":"done","files":["instructions-cost.json"]}]},{"name":"Товары","description":"Создание и управление товарами","items":[{"id":"product-create","title":"Создание товара","status":"done","files":["instruction-create-product.json"]},{"id":"product-card","title":"Заполнение карточки товара","status":"done","files":["instruction-create-product.json"]},{"id":"product-edit","title":"Редактирование товара","status":"done","files":["словарь-товары/словарь-товары/редактирование-товара.md","instructions-dictionaries.json"]},{"id":"product-delete","title":"Удаление товара","status":"done","files":["словарь-товары/словарь-товары/удаление-товара.md","instructions-dictionaries.json"]},{"id":"product-clone","title":"Клонирование карточки товара","status":"done","files":["словарь-товары/словарь-товары/клонирование-карточки-товара.md","instructions-dictionaries.json"]},{"id":"product-search","title":"Поиск товара","status":"done","files":["словарь-товары/словарь-товары/поиск-товара.md","instructions-dictionaries.json"]},{"id":"product-dropdrag","title":"Перетаскивание товара/группы","status":"done","files":["словарь-товары/словарь-товары/перетаскивание-товара-группы-товаров.md","instructions-dictionaries.json"]},{"id":"product-context-menu","title":"Команды контекстного меню списка товаров","status":"done","files":["словарь-товары/словарь-товары/команды-контекстного-меню-списка-товаров.md","instructions-dictionaries.json"]}]},{"name":"Отчеты","description":"Отчетные формы и аналитика","items":[{"id":"reports-overview","title":"Обзор отчетов","status":"pending","files":["отчеты/отчеты.md"]},{"id":"reports-balance","title":"Ведомости остатков","status":"pending","files":[]},{"id":"reports-movement","title":"Отчеты по движению товаров","status":"pending","files":[]},{"id":"reports-counterparty","title":"Отчеты по контрагентам","status":"pending","files":[]},{"id":"reports-realization","title":"Отчеты по реализации (Акт, Анализ, ABC, по дням)","status":"done","files":["instructions-realization.json"]},{"id":"reports-accounting","title":"Бухгалтерские отчеты","status":"pending","files":[]},{"id":"reports-alcohol","title":"Алкогольная декларация","status":"pending","files":[]},{"id":"reports-lists","title":"Списки (комплекты, штрихкоды, накладные)","status":"pending","files":[]}]}]};
+
+const LS_KEY = 'shp-plan-statuses';
+
+let data = null;
+
+function load() {
+  data = DATA;
+  applySavedStatuses();
+  render();
+}
+
+function applySavedStatuses() {
+  const saved = getSavedStatuses();
+  if (!saved) return;
+  for (const section of data.sections) {
+    for (const item of section.items) {
+      if (saved[item.id]) {
+        item.status = saved[item.id];
+      }
+    }
+  }
+}
+
+function getSavedStatuses() {
+  try { return JSON.parse(localStorage.getItem(LS_KEY)); } catch { return null; }
+}
+
+function saveStatusesToLS() {
+  const map = {};
+  for (const section of data.sections) {
+    for (const item of section.items) {
+      map[item.id] = item.status;
+    }
+  }
+  localStorage.setItem(LS_KEY, JSON.stringify(map));
+}
+
+function render() {
+  const app = document.getElementById('app');
+  const total = { done: 0, 'in-progress': 0, pending: 0 };
+  let html = '';
+
+  for (const section of data.sections) {
+    const stats = { done: 0, 'in-progress': 0, pending: 0 };
+    let itemsHtml = '';
+    for (const item of section.items) {
+      stats[item.status]++;
+      total[item.status]++;
+      const label = item.status === 'done' ? 'Done' : item.status === 'in-progress' ? 'In progress' : 'Pending';
+      const files = item.files && item.files.length ? item.files.join(', ') : '';
+      itemsHtml += `<div class="item">
+        <span class="item-icon ${item.status}"></span>
+        <span class="item-title">${item.title}</span>
+        ${files ? `<span class="item-files">${files}</span>` : ''}
+        <select onchange="setStatus('${item.id}', this.value)">
+          <option value="pending" ${item.status === 'pending' ? 'selected' : ''}>Pending</option>
+          <option value="in-progress" ${item.status === 'in-progress' ? 'selected' : ''}>In progress</option>
+          <option value="done" ${item.status === 'done' ? 'selected' : ''}>Done</option>
+        </select>
+      </div>`;
+    }
+    html += `<div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div>
+          <h2>${section.name}</h2>
+          ${section.description ? `<div class="section-desc">${section.description}</div>` : ''}
+        </div>
+        <div style="display:flex;align-items:center;">
+          <div class="section-stats">
+            <span class="stat stat-done">${stats.done}</span>
+            <span class="stat stat-inprogress">${stats['in-progress']}</span>
+            <span class="stat stat-pending">${stats.pending}</span>
+          </div>
+          <span class="section-arrow open">&#9654;</span>
+        </div>
+      </div>
+      <div class="section-body"><div class="items">${itemsHtml}</div></div>
+    </div>`;
+  }
+
+  // summary
+  const summaryHtml = `<div class="section">
+    <div class="section-header" style="background:#f1f5f9;cursor:default;">
+      <div><h2>Всего</h2></div>
+      <div class="section-stats">
+        <span class="stat stat-done">${total.done}</span>
+        <span class="stat stat-inprogress">${total['in-progress']}</span>
+        <span class="stat stat-pending">${total.pending}</span>
+      </div>
+    </div>
+  </div>`;
+
+  app.innerHTML = summaryHtml + html;
+}
+
+function setStatus(id, status) {
+  if (!data) return;
+  for (const section of data.sections) {
+    for (const item of section.items) {
+      if (item.id === id) {
+        item.status = status;
+        saveStatusesToLS();
+        render();
+        const label = status === 'done' ? 'Done' : status === 'in-progress' ? 'In progress' : 'Pending';
+        showToast(`«${item.title}» → ${label}`);
+        return;
+      }
+    }
+  }
+}
+
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('.section-arrow');
+  if (body) {
+    body.classList.toggle('collapsed');
+    if (arrow) arrow.classList.toggle('open');
+  }
+}
+
+function resetToDefaults() {
+  if (!confirm('Сбросить все статусы к исходным (из JSON)?')) return;
+  localStorage.removeItem(LS_KEY);
+  window.location.reload();
+}
+
+function downloadJSON() {
+  if (!data) return;
+  // merge in-memory statuses into a clean copy
+  const copy = JSON.parse(JSON.stringify(data));
+  const saved = getSavedStatuses();
+  if (saved) {
+    for (const section of copy.sections) {
+      for (const item of section.items) {
+        if (saved[item.id]) {
+          item.status = saved[item.id];
+        }
+      }
+    }
+  }
+  const blob = new Blob([JSON.stringify(copy, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'list-plan-processes.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('JSON скачан');
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => el.classList.remove('show'), 2000);
+}
+
+load();
+</script>
+</body>
+</html>

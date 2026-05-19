@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>R-Keeper Docs — Dashboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      min-height: 100vh;
+    }
+    .header {
+      background: #161b22;
+      padding: 16px 24px;
+      border-bottom: 1px solid #30363d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header h1 { color: #58a6ff; font-size: 20px; }
+    .header a { color: #8b949e; text-decoration: none; font-size: 14px; }
+    .header a:hover { color: #58a6ff; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
+
+    .stats { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+    .stat {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 16px 24px;
+      flex: 1;
+      min-width: 160px;
+    }
+    .stat-value { font-size: 28px; font-weight: bold; }
+    .stat-label { color: #8b949e; font-size: 13px; margin-top: 4px; }
+
+    .section {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .section-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid #30363d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .section-header:hover { background: #1c2128; }
+    .section-header h2 { font-size: 16px; color: #f0f6fc; }
+    .section-header .count { color: #8b949e; font-size: 14px; }
+    .section-body { padding: 0; }
+    .section-body.collapsed { display: none; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      padding: 10px 16px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      color: #8b949e;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid #21262d;
+      background: #0d1117;
+    }
+    td {
+      padding: 10px 16px;
+      font-size: 14px;
+      border-bottom: 1px solid #21262d;
+    }
+    tr:hover td { background: #1c2128; }
+
+    .folder-row td:first-child { padding-left: 20px; }
+    .file-row td:first-child { padding-left: 44px; }
+    .file-row { color: #8b949e; font-size: 13px; }
+
+    .icon-folder { color: #d29922; margin-right: 8px; }
+    .icon-file { color: #8b949e; margin-right: 8px; }
+    .icon-md { color: #58a6ff; }
+    .icon-json { color: #a371f7; }
+    .icon-html { color: #e34c26; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .badge-dir { background: #1f6feb22; color: #58a6ff; }
+    .badge-md { background: #1f6feb22; color: #58a6ff; }
+    .badge-json { background: #a371f722; color: #a371f7; }
+    .badge-html { background: #e34c2622; color: #e34c26; }
+
+    .size-bar {
+      display: inline-block;
+      height: 6px;
+      border-radius: 3px;
+      background: #1f6feb;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid #30363d;
+      border-top-color: #58a6ff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .error { color: #f85149; padding: 20px; text-align: center; }
+
+    .file-link { color: #58a6ff; text-decoration: none; }
+    .file-link:hover { text-decoration: underline; }
+
+    .sub-toggle {
+      display: inline-block;
+      width: 16px;
+      text-align: center;
+      cursor: pointer;
+      color: #8b949e;
+      margin-right: 4px;
+    }
+    .sub-toggle:hover { color: #f0f6fc; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Dashboard</h1>
+    <div>
+      <a href="/">Главная</a>
+      <span style="color:#30363d;margin:0 8px">|</span>
+      <a href="/instruction-editor.html">Редактор</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="stats" id="stats">
+      <div class="stat"><div class="stat-value" id="totalRaw">—</div><div class="stat-label">MD файлов</div></div>
+      <div class="stat"><div class="stat-value" id="totalStructured">—</div><div class="stat-label">JSON инструкций</div></div>
+      <div class="stat"><div class="stat-value" id="totalArtifacts">—</div><div class="stat-label">Артефактов</div></div>
+      <div class="stat"><div class="stat-value" id="totalSize">—</div><div class="stat-label">Общий размер</div></div>
+    </div>
+
+    <div id="content">
+      <div class="spinner" style="margin:40px auto;display:block"></div>
+    </div>
+  </div>
+
+  <script>
+    async function load() {
+      try {
+        const res = await fetch('/api/content');
+        const data = await res.json();
+        render(data);
+      } catch (e) {
+        document.getElementById('content').innerHTML = `<div class="error">Ошибка загрузки: ${e.message}</div>`;
+      }
+    }
+
+    function formatSize(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / 1048576).toFixed(1) + ' MB';
+    }
+
+    function countFiles(items) {
+      let files = 0;
+      for (const item of items) {
+        if (item.type === 'file') files++;
+        if (item.children) files += countFiles(item.children);
+      }
+      return files;
+    }
+
+    function totalSize(items) {
+      let size = 0;
+      for (const item of items) {
+        size += item.size || 0;
+        if (item.children) size += totalSize(item.children);
+      }
+      return size;
+    }
+
+    function extIcon(ext) {
+      if (ext === '.md') return '📄';
+      if (ext === '.json') return '📋';
+      if (ext === '.html') return '🌐';
+      return '📎';
+    }
+
+    function extClass(ext) {
+      if (ext === '.md') return 'icon-md';
+      if (ext === '.json') return 'icon-json';
+      if (ext === '.html') return 'icon-html';
+      return '';
+    }
+
+    function renderTable(items, depth = 0) {
+      let html = '';
+      for (const item of items) {
+        if (item.type === 'dir') {
+          html += `<tr class="folder-row">
+            <td>
+              <span class="sub-toggle" onclick="toggle(this)">▶</span>
+              <span class="icon-folder">📁</span>
+              ${item.name}
+            </td>
+            <td><span class="badge badge-dir">папка</span></td>
+            <td>${item.files}</td>
+            <td>${formatSize(item.size)}</td>
+          </tr>`;
+          if (item.children && item.children.length > 0) {
+            html += `<tr class="sub-row" style="display:none">
+              <td colspan="4" style="padding:0">
+                <table style="width:100%">${renderTable(item.children, depth + 1)}</table>
+              </td>
+            </tr>`;
+          }
+        } else {
+          const href = item.name.endsWith('.md') ? '../content/raw/' + getFolderPath(item, items) + item.name : null;
+          html += `<tr class="file-row">
+            <td>
+              <span class="${extClass(item.ext)}">${extIcon(item.ext)}</span>
+              ${href ? `<a class="file-link" href="${href}" target="_blank">${item.name}</a>` : item.name}
+            </td>
+            <td><span class="badge ${extClass(item.ext)}">${item.ext || 'файл'}</span></td>
+            <td>—</td>
+            <td>${formatSize(item.size)}</td>
+          </tr>`;
+        }
+      }
+      return html;
+    }
+
+    function getFolderPath(item, siblings) {
+      return '';
+    }
+
+    function toggle(el) {
+      const row = el.closest('tr');
+      const sub = row.nextElementSibling;
+      if (sub && sub.classList.contains('sub-row')) {
+        sub.style.display = sub.style.display === 'none' ? 'table-row' : 'none';
+        el.textContent = sub.style.display === 'none' ? '▶' : '▼';
+      }
+    }
+
+    function render(data) {
+      const rawFiles = countFiles(data.raw);
+      const structuredFiles = countFiles(data.structured);
+      const artifactsFiles = countFiles(data.artifacts);
+      const total = totalSize(data.raw) + totalSize(data.structured) + totalSize(data.artifacts);
+
+      const processesFiles = countFiles(data['processes-json']);
+
+      document.getElementById('totalRaw').textContent = rawFiles;
+      document.getElementById('totalStructured').textContent = structuredFiles;
+      document.getElementById('totalArtifacts').textContent = artifactsFiles;
+      document.getElementById('totalSize').textContent = formatSize(total);
+      document.getElementById('stats').innerHTML += `<div class="stat"><div class="stat-value">${processesFiles}</div><div class="stat-label">JSON процессов</div></div>`;
+
+      const sections = [
+        { title: '📄 MD-документы (raw)', data: data.raw, id: 'raw' },
+        { title: '📋 JSON-инструкции (structured)', data: data.structured, id: 'structured' },
+        { title: '⚙️ Процессы (processes-json)', data: data['processes-json'], id: 'processes-json' },
+        { title: '📋 Список процессов (processes-list-titles)', data: data['processes-list-titles'], id: 'processes-list-titles' },
+        { title: '📎 Артефакты (artifacts)', data: data.artifacts, id: 'artifacts' }
+      ];
+
+      let html = '';
+      for (const section of sections) {
+        const fileCount = countFiles(section.data);
+        html += `<div class="section">
+          <div class="section-header" onclick="toggleSection(this)">
+            <h2>${section.title}</h2>
+            <span class="count">${fileCount} файлов · ${formatSize(totalSize(section.data))}</span>
+          </div>
+          <div class="section-body">
+            <table>
+              <thead><tr><th>Имя</th><th>Тип</th><th>Файлов</th><th>Размер</th></tr></thead>
+              <tbody>${renderTable(section.data)}</tbody>
+            </table>
+          </div>
+        </div>`;
+      }
+
+      document.getElementById('content').innerHTML = html;
+    }
+
+    function toggleSection(el) {
+      const body = el.nextElementSibling;
+      body.classList.toggle('collapsed');
+    }
+
+    load();
+  </script>
+</body>
+</html>

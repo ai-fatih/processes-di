@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>R-Keeper Docs — Dashboard Processes</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+    }
+    .header {
+      background: #161b22;
+      padding: 16px 24px;
+      border-bottom: 1px solid #30363d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header h1 { color: #58a6ff; font-size: 20px; }
+    .header a { color: #8b949e; text-decoration: none; font-size: 14px; }
+    .header a:hover { color: #58a6ff; }
+    .container { max-width: 1600px; margin: 0 auto; padding: 24px; }
+
+    .stats { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+    .stat {
+      background: #161b22; border: 1px solid #30363d; border-radius: 8px;
+      padding: 16px 24px; flex: 1; min-width: 140px;
+    }
+    .stat-value { font-size: 28px; font-weight: bold; }
+    .stat-label { color: #8b949e; font-size: 13px; margin-top: 4px; }
+
+    .controls {
+      display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; align-items: center;
+    }
+    .controls select, .controls input {
+      padding: 8px 12px; background: #0d1117; border: 1px solid #30363d;
+      border-radius: 6px; color: #c9d1d9; font-size: 14px;
+    }
+    .controls select:focus, .controls input:focus { outline: none; border-color: #58a6ff; }
+    .controls label { color: #8b949e; font-size: 13px; }
+
+    table { width: 100%; border-collapse: collapse; }
+    thead { position: sticky; top: 0; z-index: 1; }
+    th {
+      padding: 10px 12px; text-align: left; font-size: 12px; font-weight: 600;
+      color: #8b949e; text-transform: uppercase; letter-spacing: 0.5px;
+      border-bottom: 2px solid #30363d; background: #0d1117;
+    }
+    td { padding: 8px 12px; font-size: 13px; border-bottom: 1px solid #21262d; vertical-align: top; }
+    tr:hover td { background: #161b22; }
+
+    .section {
+      background: #161b22; border: 1px solid #30363d; border-radius: 8px; margin-bottom: 20px; overflow: hidden;
+    }
+    .section-header {
+      padding: 14px 20px; border-bottom: 1px solid #30363d;
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; user-select: none;
+    }
+    .section-header:hover { background: #1c2128; }
+    .section-header h2 { font-size: 16px; color: #f0f6fc; }
+    .section-body { padding: 16px 20px; }
+    .section-body.collapsed { display: none; }
+
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; margin: 1px; }
+    .tag-blue { background: #1f6feb33; color: #58a6ff; }
+    .tag-green { background: #23863633; color: #3fb950; }
+    .tag-orange { background: #d2992233; color: #d29922; }
+    .tag-purple { background: #a371f733; color: #a371f7; }
+    .tag-red { background: #f8514933; color: #f85149; }
+
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500;
+    }
+    .badge-basic { background: #1f6feb; color: #fff; }
+    .badge-intermediate { background: #a371f7; color: #fff; }
+    .badge-advanced { background: #d29922; color: #fff; }
+    .badge-expert { background: #f85149; color: #fff; }
+
+    .progress-bar { height: 6px; border-radius: 3px; background: #21262d; margin-top: 4px; }
+    .progress-fill { height: 100%; border-radius: 3px; background: #1f6feb; }
+
+    .empty-state { text-align: center; padding: 60px 20px; color: #8b949e; }
+    .empty-state h3 { font-size: 18px; margin-bottom: 8px; }
+    .empty-state p { font-size: 14px; }
+    .empty-state code { background: #21262d; padding: 2px 6px; border-radius: 4px; }
+
+    .matrix-cell { font-size: 12px; line-height: 1.5; }
+    .matrix-cell span { color: #8b949e; }
+
+    .verb-cell { font-size: 12px; }
+
+    .spinner { display: block; width: 32px; height: 32px; margin: 40px auto; border: 3px solid #30363d; border-top-color: #58a6ff; border-radius: 50%; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Flow diagram styles */
+    .flow-card {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+      padding: 16px; margin-bottom: 12px;
+    }
+    .flow-header {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
+    }
+    .flow-header-title { font-weight: 600; font-size: 14px; color: #f0f6fc; }
+    .flow-header-meta { font-size: 11px; color: #8b949e; }
+
+    .flow-row {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 4px;
+    }
+    .flow-stage-box {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: 8px; border: 2px solid;
+      font-size: 13px; font-weight: 500; white-space: nowrap;
+    }
+    .flow-stage-icon { font-size: 14px; }
+    .flow-arrow {
+      display: inline-flex; align-items: center;
+      padding: 0 4px; font-size: 20px; color: #8b949e;
+      font-weight: 300;
+    }
+    .flow-branch {
+      display: flex; align-items: center; margin-top: 8px; padding-left: 20px;
+    }
+    .flow-connector-down {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 0 4px; color: #f85149; font-size: 16px; line-height: 1;
+    }
+
+    .flow-entry-points {
+      display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px;
+    }
+    .flow-entry-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 10px; border-radius: 10px; font-size: 11px; border: 1px solid;
+    }
+    .flow-entry-intent { font-size: 9px; text-transform: uppercase; opacity: 0.7; letter-spacing: 0.3px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Dashboard: Процессы (processes-json)</h1>
+    <div>
+      <a href="/">Главная</a>
+      <span style="color:#30363d;margin:0 8px">|</span>
+      <a href="/dashboard.html">Полный дашборд</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="stats" id="stats">
+      <div class="stat"><div class="stat-value" id="totalProcesses">—</div><div class="stat-label">Всего процессов</div></div>
+      <div class="stat"><div class="stat-value" id="totalCards">—</div><div class="stat-label">Всего карточек</div></div>
+      <div class="stat"><div class="stat-value" id="totalStages">—</div><div class="stat-label">Всего этапов (flow)</div></div>
+      <div class="stat"><div class="stat-value" id="totalEntryPoints">—</div><div class="stat-label">Entry points (4×N)</div></div>
+      <div class="stat"><div class="stat-value" id="totalTransitions">—</div><div class="stat-label">Переходов (flow)</div></div>
+    </div>
+
+    <div id="emptyState" class="empty-state" style="display:none">
+      <h3>Нет процессов</h3>
+      <p>Папка <code>content/processes-json/</code> пуста.</p>
+    </div>
+
+    <div id="content" style="display:none">
+      <div class="section">
+        <div class="section-header" onclick="this.nextElementSibling.classList.toggle('collapsed')">
+          <h2>🧩 Matrix-сетка: canonicalId модулей и действий</h2>
+        </div>
+        <div class="section-body">
+          <div id="matrixGrid"></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" onclick="this.nextElementSibling.classList.toggle('collapsed')">
+          <h2>🎯 Матрица покрытия: Этапы × Интенты</h2>
+        </div>
+        <div class="section-body" id="intentMatrixSection"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" onclick="this.nextElementSibling.classList.toggle('collapsed')">
+          <h2>📋 Список процессов</h2>
+          <span class="count" id="processCount"></span>
+        </div>
+        <div class="section-body">
+          <div class="controls">
+            <label>Категория: <select id="filterCat" onchange="filterTable()"></select></label>
+            <label>Уровень: <select id="filterLevel" onchange="filterTable()"></select></label>
+            <label>Поиск: <input id="filterSearch" type="text" placeholder="название..." oninput="filterTable()"></label>
+          </div>
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Процесс</th>
+                  <th>Flow</th>
+                  <th>Matrix</th>
+                  <th>Глаголы</th>
+                  <th>Карточки</th>
+                  <th>Сущности</th>
+                  <th>Проблемы</th>
+                  <th>Статус</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" onclick="this.nextElementSibling.classList.toggle('collapsed')">
+          <h2>🔍 Engine: тест поиска</h2>
+        </div>
+        <div class="section-body" id="engineSection">
+          <div style="display:flex;gap:8px;margin-bottom:12px">
+            <input id="engineQuery" type="text" placeholder="Введите вопрос..." style="flex:1;padding:10px 14px;background:#0d1117;border:1px solid #30363d;border-radius:6px;color:#c9d1d9;font-size:14px" onkeydown="if(event.key==='Enter') engineSearch()">
+            <button onclick="engineSearch()" style="padding:10px 20px;background:#1f6feb;border:none;border-radius:6px;color:#fff;font-size:14px;cursor:pointer">Поиск</button>
+          </div>
+          <div id="engineResult" style="display:none"></div>
+          <div id="engineEmpty" style="color:#8b949e;font-size:13px">Введите вопрос, чтобы протестировать поиск</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" onclick="this.nextElementSibling.classList.toggle('collapsed')">
+          <h2>🔄 Flow-диаграммы процессов</h2>
+          <span class="count" id="flowCount"></span>
+        </div>
+        <div class="section-body" id="flowSection"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" onclick="this.nextElementSibling.classList.toggle('collapsed')">
+          <h2>📊 Анализ глаголов по категориям</h2>
+        </div>
+        <div class="section-body">
+          <div id="verbAnalysis"></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" onclick="this.nextElementSibling.classList.toggle('collapsed')">
+          <h2>💡 Принцип декомпозиции</h2>
+        </div>
+        <div class="section-body" style="font-size:14px;line-height:1.7">
+          <p><strong>Когда делить инструкцию на несколько процессов:</strong></p>
+          <ul style="padding-left:20px;margin:8px 0">
+            <li>В MD >5 <strong>разных глаголов</strong> → действия можно сгруппировать в отдельные процессы</li>
+            <li>H2-секции описывают <strong>разные бизнес-операции</strong> (не этапы одной)</li>
+            <li><code>entityIds</code> содержит сущности из <strong>разных модулей</strong> (склад + бухгалтерия + производство)</li>
+            <li><code>entryTriggers</code> разной природы (ручные + автоматические + из других систем)</li>
+            <li><code>completionChecklist</code> покрывает >5 независимых целей</li>
+          </ul>
+          <p><strong>Правило canonicalId:</strong></p>
+          <pre style="background:#0d1117;padding:12px;border-radius:6px;margin:8px 0">storehouse.{module}.{action}
+
+  module = requests | inventory | documents | dictionaries | reports | production
+  action = create | edit | delete | process | report | import | export | setup | reconcile</pre>
+          <p><strong>Flow-этапы жизненного цикла заявки:</strong></p>
+          <pre style="background:#0d1117;padding:12px;border-radius:6px;margin:8px 0">overview → list → create → fill → edit → activate → process → close
+                                                      ↓
+                                                   error
+  Доп. этапы: delete, clone, import, child, tree, plan, return, report</pre>
+          <p><strong>Одна инструкция = один процесс, если:</strong></p>
+          <ul style="padding-left:20px;margin:8px 0">
+            <li>Все H2 — этапы одного сквозного действия</li>
+            <li>Глаголы — вариации одного действия (создать → заполнить → сохранить)</li>
+            <li>entityIds — сущности в рамках одной бизнес-операции</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const VERB_COLORS = {
+      создать: '#1f6feb', редактировать: '#a371f7', удалить: '#f85149',
+      заполнить: '#d29922', открыть: '#58a6ff', сохранить: '#3fb950',
+      обработать: '#f0883e', списать: '#e34c26', сформировать: '#7ee787',
+      настроить: '#bc8cff', выбрать: '#79c0ff', указать: '#8b949e',
+      активировать: '#3fb950', проверить: '#d2a8ff', переместить: '#f778ba',
+      добавить: '#7ee787', изменить: '#f0883e', импортировать: '#c9d1d9'
+    };
+
+    const INTENT_LABELS = {
+      info: { label: 'info', color: '#58a6ff' },
+      howto: { label: 'how-to', color: '#3fb950' },
+      blocking: { label: 'blocking', color: '#d29922' },
+      error: { label: 'error', color: '#f85149' }
+    };
+
+    let processes = [];
+
+    async function load() {
+      try {
+        const res = await fetch('/api/content');
+        const data = await res.json();
+        const items = data['processes-json'];
+        if (!items || items.length === 0) {
+          document.getElementById('emptyState').style.display = 'block';
+          document.getElementById('content').style.display = 'none';
+          return;
+        }
+        document.getElementById('emptyState').style.display = 'none';
+        document.getElementById('content').style.display = 'block';
+
+        processes = items.filter(i => i.type === 'file');
+        await loadProcessDetails();
+      } catch (e) {
+        document.getElementById('emptyState').querySelector('p').textContent = 'Ошибка: ' + e.message;
+        document.getElementById('emptyState').style.display = 'block';
+      }
+    }
+
+    async function loadProcessDetails() {
+      for (const p of processes) {
+        try {
+          const slug = p.name.replace('.json', '');
+          const res = await fetch('/api/process/' + slug);
+          const data = await res.json();
+          p.detail = data;
+          p.meta = data.meta || {};
+          p.search = data.search || {};
+          p.canonicalId = data.canonicalId || '';
+          p.goalId = data.goalId || '';
+          p.subgoalId = data.subgoalId || '';
+          p.entityIds = data.entityIds || [];
+          p.problemIds = data.problemIds || [];
+          p.entryTriggers = data.entryTriggers || [];
+          p.blockingConditions = data.blockingConditions || [];
+          p.cards = data.cards || [];
+          p.priority = data.priority || 'P3';
+          p.level = data.meta?.level || 'basic';
+          p.flow = data.flow || { stages: [], transitions: [], entryPoints: [] };
+        } catch (e) {
+          p.meta = { title: p.name };
+          p.flow = { stages: [], transitions: [], entryPoints: [] };
+        }
+      }
+      render();
+    }
+
+    function parseCanonicalId(id) {
+      if (!id) return { module: '?', action: '?' };
+      const parts = id.split('.');
+      return { module: parts[1] || '?', action: parts[2] || '?' };
+    }
+
+    function formatCanonical(canonicalId) {
+      return `<code style="font-size:11px;color:#58a6ff">${canonicalId}</code>`;
+    }
+
+    function render() {
+      document.getElementById('totalProcesses').textContent = processes.length;
+
+      const allCards = processes.reduce((s, p) => s + (p.cards?.length || 0), 0);
+      document.getElementById('totalCards').textContent = allCards;
+
+      let totalStages = 0, totalTransitions = 0, totalEntries = 0;
+      processes.forEach(p => {
+        totalStages += p.flow?.stages?.length || 0;
+        totalTransitions += p.flow?.transitions?.length || 0;
+        totalEntries += p.flow?.entryPoints?.length || 0;
+      });
+      document.getElementById('totalStages').textContent = totalStages;
+      document.getElementById('totalTransitions').textContent = totalTransitions;
+      document.getElementById('totalEntryPoints').textContent = totalEntries;
+
+      renderMatrix();
+      renderIntentMatrix();
+      renderFlows();
+      renderVerbAnalysis();
+      populateFilters();
+      filterTable();
+    }
+
+    // ── Flow diagram rendering ──
+
+    function renderFlows() {
+      const el = document.getElementById('flowSection');
+      const flowProcesses = processes.filter(p => p.flow?.stages?.length > 0);
+      document.getElementById('flowCount').textContent = flowProcesses.length + ' процессов с flow';
+
+      let html = '';
+      for (const p of flowProcesses) {
+        const flow = p.flow;
+        html += renderFlowCard(p.meta?.title || p.name, p.level, flow, p.blockingConditions, p.problemIds);
+      }
+      el.innerHTML = html || '<div style="color:#8b949e;text-align:center;padding:20px">Нет процессов с flow-диаграммами</div>';
+    }
+
+    function renderFlowCard(title, level, flow, blockingConditions, problemIds) {
+      const stages = flow.stages || [];
+      const transitions = flow.transitions || [];
+      const entryPoints = flow.entryPoints || [];
+      const errorStage = stages.find(s => s.id === 'error');
+      const mainStages = errorStage ? stages.filter(s => s.id !== 'error') : stages;
+      const allIntents = ['info', 'howto', 'blocking', 'error'];
+
+      let html = `<div class="flow-card">`;
+      html += `<div class="flow-header">
+        <span class="flow-header-title">${title}</span>
+        <span class="flow-header-meta"><span class="badge badge-${level}">${level}</span> &middot; ${stages.length} этапов, ${entryPoints.length} entry points</span>
+      </div>`;
+
+      // Main flow row
+      html += `<div class="flow-row">`;
+      mainStages.forEach((stage, i) => {
+        const color = stage.color || '#30363d';
+        html += `<div class="flow-stage-box" style="border-color:${color};background:${color}22;color:${color}">
+          <span class="flow-stage-icon">${stageIcon(stage.icon)}</span> ${stage.title}
+        </div>`;
+
+        if (i < mainStages.length - 1) {
+          html += `<span class="flow-arrow">→</span>`;
+        }
+      });
+      html += `</div>`;
+
+      // Error branch
+      if (errorStage) {
+        html += `<div class="flow-branch">`;
+        const errorTrans = transitions.filter(t => t.to === 'error');
+        const fromMain = errorTrans.map(t => t.from);
+        fromMain.forEach((fromId, idx) => {
+          if (idx > 0) html += `<span class="flow-arrow" style="margin:0 4px">→</span>`;
+          html += `<div class="flow-connector-down">`;
+          html += `<span style="font-size:14px">↓</span>`;
+          html += `<span style="font-size:9px;color:#8b949e;transform:scale(0.8)">error</span>`;
+          html += `</div>`;
+        });
+        html += `<div class="flow-stage-box" style="border-color:#f85149;background:#f8514922;color:#f85149">
+          <span class="flow-stage-icon">⚠</span> Ошибка
+        </div>`;
+        html += `</div>`;
+      }
+
+      // Intent coverage matrix per stage
+      html += renderIntentCoverage(stages, entryPoints, allIntents);
+
+      // Entry points grouped by intent
+      html += `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">`;
+      for (const intent of allIntents) {
+        const eps = entryPoints.filter(ep => ep.intent === intent);
+        if (eps.length === 0) continue;
+        const intentCfg = INTENT_LABELS[intent] || { label: intent, color: '#8b949e' };
+        html += `<div style="flex:1;min-width:180px">`;
+        html += `<div style="font-size:11px;font-weight:600;color:${intentCfg.color};margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">${intentCfg.label}</div>`;
+        eps.forEach(ep => {
+          html += `<div style="font-size:11px;color:#8b949e;padding:1px 0">→ ${ep.query}</div>`;
+        });
+        html += `</div>`;
+      }
+      html += `</div>`;
+
+      // Blocking conditions and problem IDs
+      if ((blockingConditions && blockingConditions.length > 0) || (problemIds && problemIds.length > 0)) {
+        html += `<div style="display:flex;gap:12px;margin-top:8px;font-size:11px">`;
+        if (blockingConditions && blockingConditions.length > 0) {
+          html += `<span class="tag tag-orange">${blockingConditions.length} blocking conditions</span>`;
+        }
+        if (problemIds && problemIds.length > 0) {
+          html += problemIds.map(pid => `<span class="tag tag-red">${pid}</span>`).join(' ');
+        }
+        html += `</div>`;
+      }
+
+      html += `</div>`;
+      return html;
+    }
+
+    function renderIntentCoverage(stages, entryPoints, allIntents) {
+      let html = '<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">';
+      for (const st of stages) {
+        if (st.id === 'error') continue;
+        const color = st.color || '#30363d';
+        html += `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;font-size:11px;border:1px solid ${color}44">`;
+        html += `<span style="color:${color};font-weight:600">${st.title}</span>`;
+        for (const intent of allIntents) {
+          const has = entryPoints.some(ep => ep.intent === intent && ep.stage === st.id);
+          const intentCfg = INTENT_LABELS[intent] || { label: intent, color: '#8b949e' };
+          if (st.id === 'error' && (intent === 'error' || intent === 'blocking')) {
+            html += `<span style="color:#30363d;font-size:9px;padding:0 2px">${intentCfg.label[0]}⃥</span>`;
+          } else if (has) {
+            html += `<span style="color:${intentCfg.color};font-size:9px;font-weight:700">${intentCfg.label[0]}</span>`;
+          } else {
+            html += `<span style="color:#30363d;font-size:9px">${intentCfg.label[0]}⃥</span>`;
+          }
+        }
+        html += `</span>`;
+      }
+      html += '</div>';
+      return html;
+    }
+
+    function stageIcon(iconName) {
+      const icons = {
+        Info: 'ℹ', List: '☰', PlusCircle: '+', FileText: '📄', Edit: '✎',
+        Trash2: '✕', Copy: '⧉', Download: '↓', ToggleRight: '◉', Play: '▶',
+        AlertTriangle: '⚠', CheckCircle: '✓', BarChart3: '📊', Calendar: '📅',
+        GitBranch: '⑂', GitMerge: '⑃', Undo2: '↩', Circle: '○'
+      };
+      return icons[iconName] || '●';
+    }
+
+    // ── Engine search widget ──
+
+    async function engineSearch() {
+      const el = document.getElementById('engineResult');
+      const empty = document.getElementById('engineEmpty');
+      const query = document.getElementById('engineQuery').value.trim();
+      if (!query) return;
+
+      try {
+        const res = await fetch('/api/engine/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query, limit: 3 })
+        });
+        const data = await res.json();
+
+        empty.style.display = 'none';
+        el.style.display = 'block';
+
+        const intentColors = { info: '#58a6ff', howto: '#3fb950', blocking: '#d29922', error: '#f85149' };
+        const ic = intentColors[data.classification.intent] || '#8b949e';
+
+        let html = `<div style="margin-bottom:12px;padding:12px;background:#0d1117;border:1px solid #30363d;border-radius:8px">`;
+        html += `<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">`;
+        html += `<span>Интент: <span style="color:${ic};font-weight:600">${data.classification.intent}</span> (${(data.classification.confidence * 100).toFixed(0)}%)</span>`;
+        html += `<span style="color:#8b949e;font-size:12px">${data.processingMs}ms</span>`;
+        html += `</div>`;
+        html += `</div>`;
+
+        if (data.results.length === 0) {
+          html += `<div style="color:#f85149;padding:12px">Ничего не найдено</div>`;
+        } else {
+          for (const r of data.results) {
+            const sc = r.match.score > 0.5 ? '#3fb950' : r.match.score > 0.2 ? '#d29922' : '#f85149';
+            html += `<div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:12px;margin-bottom:8px">`;
+            html += `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">`;
+            html += `<strong style="color:#f0f6fc">${r.process.title}</strong>`;
+            html += `<span style="font-size:11px;color:#8b949e">${r.stage.title} · score <span style="color:${sc}">${r.match.score.toFixed(2)}</span></span>`;
+            html += `</div>`;
+
+            for (const block of r.blocks) {
+              const title = block.title || '';
+              const desc = (block.description || '').substring(0, 120);
+              html += `<div style="padding:8px;margin:4px 0;border-radius:6px;background:#161b22;font-size:13px">`;
+              if (title) html += `<strong style="color:#f0f6fc">${title}</strong><br>`;
+              if (desc) html += `<span style="color:#8b949e">${desc}</span>`;
+              if (block.type === 'checklist' && block.items) {
+                html += `<div style="margin-top:4px;font-size:12px;color:#8b949e">${block.items.length} пунктов</div>`;
+              }
+              html += `</div>`;
+            }
+
+            if (r.problemIds.length > 0) {
+              html += `<div style="margin-top:6px">` + r.problemIds.map(pid => `<span class="tag tag-red">${pid}</span>`).join(' ') + `</div>`;
+            }
+            if (r.blockingConditions.length > 0) {
+              html += `<div style="margin-top:4px;font-size:11px;color:#d29922">⚠ ${r.blockingConditions.join(', ')}</div>`;
+            }
+            html += `</div>`;
+          }
+        }
+
+        el.innerHTML = html;
+      } catch (e) {
+        empty.style.display = 'none';
+        el.style.display = 'block';
+        el.innerHTML = `<div style="color:#f85149">Ошибка: ${e.message}</div>`;
+      }
+    }
+
+    // ── Matrix ──
+
+    function renderMatrix() {
+      const grid = document.getElementById('matrixGrid');
+      const modules = {};
+      processes.forEach(p => {
+        const { module, action } = parseCanonicalId(p.canonicalId);
+        if (!modules[module]) modules[module] = {};
+        modules[module][action] = (modules[module][action] || 0) + 1;
+      });
+
+      const allActions = [...new Set(Object.values(modules).flatMap(m => Object.keys(m)))].sort();
+      const allModules = Object.keys(modules).sort();
+
+      let html = '<table><thead><tr><th>Модуль \\ Действие</th>';
+      allActions.forEach(a => { html += `<th>${a}</th>`; });
+      html += '</tr></thead><tbody>';
+      allModules.forEach(mod => {
+        html += `<tr><td><strong>${mod}</strong></td>`;
+        allActions.forEach(act => {
+          const count = modules[mod][act] || 0;
+          const bg = count > 4 ? '#23863666' : count > 2 ? '#1f6feb44' : count > 0 ? '#21262d' : '';
+          html += `<td style="text-align:center;background:${bg}">${count || '—'}</td>`;
+        });
+        html += '</tr>';
+      });
+      html += '</tbody></table>';
+      grid.innerHTML = html;
+    }
+
+    // ── Intent coverage matrix ──
+
+    function renderIntentMatrix() {
+      const el = document.getElementById('intentMatrixSection');
+      const allIntents = ['info', 'howto', 'blocking', 'error'];
+      let html = '<table><thead><tr><th>Процесс</th>';
+      allIntents.forEach(intent => {
+        const cfg = INTENT_LABELS[intent] || { label: intent, color: '#8b949e' };
+        html += `<th style="color:${cfg.color}">${cfg.label}</th>`;
+      });
+      html += '<th>Блокировки</th><th>Проблемы</th></tr></thead><tbody>';
+
+      for (const p of processes) {
+        const eps = p.flow?.entryPoints || [];
+        html += `<tr><td><strong>${p.meta?.title || p.name}</strong></td>`;
+        allIntents.forEach(intent => {
+          const count = eps.filter(ep => ep.intent === intent).length;
+          const bg = count > 0 ? '#23863633' : '#21262d';
+          const color = count > 0 ? '#3fb950' : '#8b949e';
+          html += `<td style="text-align:center;background:${bg};color:${color};font-size:12px">${count || '—'}</td>`;
+        });
+        const bc = (p.blockingConditions || []).length;
+        const pp = (p.problemIds || []).length;
+        html += `<td style="text-align:center;font-size:12px">${bc > 0 ? '<span class="tag tag-orange">'+bc+'</span>' : '—'}</td>`;
+        html += `<td style="text-align:center;font-size:12px">${pp > 0 ? (p.problemIds||[]).map(pid => '<span class="tag tag-red">'+pid+'</span>').join(' ') : '—'}</td>`;
+        html += `</tr>`;
+      }
+      html += '</tbody></table>';
+      el.innerHTML = html;
+    }
+
+    // ── Verb analysis ──
+
+    function renderVerbAnalysis() {
+      const el = document.getElementById('verbAnalysis');
+      const catMap = {};
+      processes.forEach(p => {
+        const { module } = parseCanonicalId(p.canonicalId);
+        const cat = module || 'other';
+        if (!catMap[cat]) catMap[cat] = { count: 0, verbs: {} };
+        catMap[cat].count++;
+        if (p.meta?.title) {
+          p.meta.title.toLowerCase().split(/[\s-]+/).forEach(w => {
+            if (['создать','редактировать','удалить','обработать','списать','сформировать','настроить','импортировать','экспортировать','заполнить','активировать','провести','переместить','отгрузить'].includes(w)) {
+              catMap[cat].verbs[w] = (catMap[cat].verbs[w] || 0) + 1;
+            }
+          });
+        }
+      });
+
+      let html = '<table><thead><tr><th>Категория</th><th>Процессов</th><th>Глаголы</th></tr></thead><tbody>';
+      for (const [cat, data] of Object.entries(catMap).sort((a, b) => b[1].count - a[1].count)) {
+        const verbs = Object.entries(data.verbs).sort((a, b) => b[1] - a[1]);
+        html += `<tr><td><strong>${cat}</strong></td><td>${data.count}</td><td>`;
+        html += verbs.map(([v, c]) => {
+          const color = VERB_COLORS[v] || '#8b949e';
+          return `<span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;margin:1px;background:${color}22;color:${color}">${v} ${c}</span>`;
+        }).join(' ') || '—';
+        html += '</td></tr>';
+      }
+      html += '</tbody></table>';
+      el.innerHTML = html;
+    }
+
+    // ── Filters ──
+
+    function populateFilters() {
+      const cats = [...new Set(processes.map(p => parseCanonicalId(p.canonicalId).module))].sort();
+      const lvls = [...new Set(processes.map(p => p.level))].sort();
+      const catSel = document.getElementById('filterCat');
+      catSel.innerHTML = '<option value="">Все категории</option>' + cats.map(c => `<option value="${c}">${c}</option>`).join('');
+      const lvlSel = document.getElementById('filterLevel');
+      lvlSel.innerHTML = '<option value="">Все уровни</option>' + lvls.map(l => `<option value="${l}">${l}</option>`).join('');
+    }
+
+    function filterTable() {
+      const cat = document.getElementById('filterCat').value;
+      const lvl = document.getElementById('filterLevel').value;
+      const search = document.getElementById('filterSearch').value.toLowerCase();
+
+      const filtered = processes.filter(p => {
+        if (cat && parseCanonicalId(p.canonicalId).module !== cat) return false;
+        if (lvl && p.level !== lvl) return false;
+        if (search && !p.meta?.title?.toLowerCase().includes(search)) return false;
+        return true;
+      });
+
+      document.getElementById('processCount').textContent = filtered.length + ' процессов';
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = filtered.map(p => {
+        const { module, action } = parseCanonicalId(p.canonicalId);
+        const verbs = countVerbs(p);
+        const verbHtml = Object.entries(verbs).slice(0, 5).map(([v, c]) => {
+          const color = VERB_COLORS[v] || '#8b949e';
+          return `<span style="display:inline-block;margin:1px;font-size:11px;color:${color}">${v} ${c}</span>`;
+        }).join(', ') || '—';
+
+        const totalBlocks = p.cards?.reduce((s, c) => s + (c.zones?.blocks?.length || 0), 0) || 0;
+
+        // Mini flow
+        const flow = p.flow || { stages: [] };
+        const flowStages = flow.stages || [];
+        const miniFlow = flowStages.length > 0
+          ? flowStages.map(s => `<span style="color:${s.color || '#8b949e'};font-size:12px">${s.title}</span>`).join(' <span style="color:#30363d;font-size:14px">→</span> ')
+          : '<span style="color:#8b949e;font-size:11px">—</span>';
+
+        return `<tr>
+          <td>
+            <strong>${p.meta?.title || p.name}</strong>
+            <br><span style="font-size:11px;color:#8b949e">${p.name}</span>
+            <br><span class="badge badge-${p.level}">${p.level}</span>
+          </td>
+          <td style="font-size:12px;line-height:1.7">${miniFlow}</td>
+          <td class="matrix-cell">
+            ${formatCanonical(p.canonicalId)}
+            <br><span>goal: ${p.goalId || '—'}</span>
+            <br><span>subgoal: ${p.subgoalId || '—'}</span>
+            <br><span>priority: ${p.priority}</span>
+          </td>
+          <td class="verb-cell">
+            ${verbHtml}
+          </td>
+          <td>
+            <strong>${p.cards?.length || 0}</strong> карт
+            <br><span style="font-size:11px;color:#8b949e">${totalBlocks} блоков</span>
+            <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, (totalBlocks / 50) * 100)}%"></div></div>
+          </td>
+          <td style="font-size:12px">
+            ${(p.entityIds || []).slice(0, 5).map(e => `<span class="tag tag-blue">${e}</span>`).join(' ') || '—'}
+            ${(p.entityIds || []).length > 5 ? ` <span style="color:#8b949e">+${p.entityIds.length - 5}</span>` : ''}
+          </td>
+          <td style="font-size:12px">
+            ${(p.problemIds || []).slice(0, 3).map(e => `<span class="tag tag-red">${e}</span>`).join(' ') || '—'}
+            ${(p.problemIds || []).length > 3 ? ` <span style="color:#8b949e">+${p.problemIds.length - 3}</span>` : ''}
+          </td>
+          <td style="font-size:12px">
+            ${(p.entryTriggers || []).length > 0 ? `<span class="tag tag-green">${p.entryTriggers.length} триггеров</span>` : ''}
+            ${(p.blockingConditions || []).length > 0 ? `<span class="tag tag-orange">${p.blockingConditions.length} блокировок</span>` : ''}
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    function countVerbs(p) {
+      const title = (p.meta?.title || '').toLowerCase();
+      const words = title.split(/[\s-]+/);
+      const verbSet = {};
+      words.forEach(w => {
+        if (['создать','редактировать','удалить','обработать','списать','сформировать','настроить','импортировать','экспортировать','заполнить','активировать','провести','переместить','отгрузить','проверить','сохранить','открыть','закрыть','добавить','изменить','выбрать','указать','назначить','распределить'].includes(w)) {
+          verbSet[w] = (verbSet[w] || 0) + 1;
+        }
+      });
+      return verbSet;
+    }
+
+    load();
+  </script>
+</body>
+</html>

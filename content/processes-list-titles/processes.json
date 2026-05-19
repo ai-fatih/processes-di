@@ -1,0 +1,283 @@
+[
+  {
+    "id": "storehouse.requests.overview",
+    "title": "Заявки — обзор",
+    "slug": "заявки-обзор",
+    "file": "заявки-обзор.json",
+    "level": "basic",
+    "category": "requests",
+    "tags": [
+      "заявки",
+      "обзор"
+    ],
+    "cardsCount": 1,
+    "entityCount": 1,
+    "sourceFile": "заявки"
+  },
+  {
+    "id": "storehouse.requests.list",
+    "title": "Список заявок",
+    "slug": "список-заявок",
+    "file": "список-заявок.json",
+    "level": "basic",
+    "category": "requests",
+    "tags": [
+      "заявки",
+      "список",
+      "фильтр"
+    ],
+    "cardsCount": 2,
+    "entityCount": 1,
+    "sourceFile": "заявки"
+  },
+  {
+    "id": "storehouse.requests.create",
+    "title": "Создание заявки вручную",
+    "slug": "создание-заявки-вручную",
+    "file": "создание-заявки-вручную.json",
+    "level": "basic",
+    "category": "requests",
+    "tags": [
+      "заявки",
+      "создание",
+      "вручную"
+    ],
+    "cardsCount": 2,
+    "entityCount": 3,
+    "sourceFile": "заявки"
+  },
+  {
+    "id": "storehouse.requests.edit",
+    "title": "Редактирование заявки",
+    "slug": "редактирование-заявки",
+    "file": "редактирование-заявки.json",
+    "level": "basic",
+    "category": "requests",
+    "tags": [
+      "заявки",
+      "редактирование"
+    ],
+    "cardsCount": 1,
+    "entityCount": 1,
+    "sourceFile": "заявки"
+  },
+  {
+    "id": "storehouse.requests.delete",
+    "title": "Удаление заявки",
+    "slug": "удаление-заявки",
+    "file": "удаление-заявки.json",
+    "level": "basic",
+    "category": "requests",
+    "tags": [
+      "заявки",
+      "удаление"
+    ],
+    "cardsCount": 1,
+    "entityCount": 1,
+    "sourceFile": "заявки"
+  },
+  {
+    "id": "storehouse.requests.clone",
+    "title": "Клонирование заявки",
+    "slug": "клонирование-заявки",
+    "file": "клонирование-заявки.json",
+    "level": "intermediate",
+    "category": "requests",
+    "tags": [
+      "заявки",
+      "клонирование"
+    ],
+    "cardsCount": 1,
+    "entityCount": 1,
+    "sourceFile": "заявки"
+  },
+  {
+    "id": "storehouse.requests.process",
+    "title": "Обработка заявок",
+    "slug": "обработка-заявок",
+    "file": "обработка-заявок.json",
+    "level": "intermediate",
+    "category": "requests",
+    "tags": [
+      "заявки",
+      "обработка",
+      "списание"
+    ],
+    "cardsCount": 10,
+    "entityCount": 5,
+    "sourceFile": "заявки"
+  },
+  {
+    "id": "storehouse.requests.import",
+    "title": "Импортированные заявки",
+    "slug": "импортированные-заявки",
+    "file": "импортированные-заявки.json",
+    "level": "intermediate",
+    "category": "requests",
+    "tags": [
+      "заявки",
+      "импорт",
+      "r-keeper"
+    ],
+    "cardsCount": 7,
+    "entityCount": 5,
+    "sourceFile": "заявки"
+  },
+  {
+    "id": "storehouse.requests.child",
+    "title": "Дочерняя заявка",
+    "slug": "дочерняя-заявка",
+    "file": "дочерняя-заявка.json",
+    "level": "intermediate",
+    "category": "requests",
+    "tags": [
+      "заявки",
+      "дочерняя"
+    ],
+    "cardsCount": 4,
+    "entityCount": 2,
+    "sourceFile": "заявки"
+  },
+  {
+    "id": "storehouse.requests.tree",
+    "title": "Работа с деревом заявок",
+    "slug": "работа-с-деревом-заявок",
+    "file": "работа-с-деревом-заявок.json",
+    "level": "advanced",
+    "category": "requests",
+    "tags": [
+      "заявки",
+      "дерево",
+      "иерархия"
+    ],
+    "cardsCount": 4,
+    "entityCount": 3,
+    "sourceFile": "заявки"
+  },
+  {
+    "id": "storehouse.requests.plan",
+    "title": "План производства и снабжения",
+    "slug": "план-производства-и-снабжения",
+    "file": "план-производства-и-снабжения.json",
+    "level": "advanced",
+    "category": "requests",
+    "tags": [
+      "заявки",
+      "план",
+      "производство",
+      "снабжение"
+    ],
+    "cardsCount": 3,
+    "entityCount": 3,
+    "sourceFile": "заявки"
+  },
+  {
+    "id": "storehouse.requests.internal",
+    "title": "Внутренняя заявка",
+    "slug": "внутренняя-заявка",
+    "file": "внутренняя-заявка.json",
+    "level": "intermediate",
+    "category": "requests",
+    "tags": [
+      "заявки",
+      "внутренняя"
+    ],
+    "cardsCount": 1,
+    "entityCount": 3,
+    "sourceFile": "заявки"
+  },
+  {
+    "id": "storehouse.requests.return",
+    "title": "Возврат по заявке",
+    "slug": "возврат-по-заявке",
+    "file": "возврат-по-заявке.json",
+    "level": "intermediate",
+    "category": "requests",
+    "tags": [
+      "заявки",
+      "возврат"
+    ],
+    "cardsCount": 1,
+    "entityCount": 3,
+    "sourceFile": "заявки"
+  },
+  {
+    "id": "storehouse.requests.calculate-needs",
+    "title": "Расчёт необходимого прихода",
+    "slug": "расчёт-необходимого-прихода",
+    "file": "расчёт-необходимого-прихода.json",
+    "level": "advanced",
+    "category": "requests",
+    "tags": [
+      "заявки",
+      "расчёт",
+      "приход"
+    ],
+    "cardsCount": 1,
+    "entityCount": 2,
+    "sourceFile": "заявки"
+  },
+  {
+    "id": "storehouse.requests.production-semi",
+    "title": "Производство и списание полуфабрикатов",
+    "slug": "производство-и-списание-полуфабрикатов",
+    "file": "производство-и-списание-полуфабрикатов.json",
+    "level": "expert",
+    "category": "requests",
+    "tags": [
+      "заявки",
+      "производство",
+      "полуфабрикаты"
+    ],
+    "cardsCount": 1,
+    "entityCount": 3,
+    "sourceFile": "заявки"
+  },
+  {
+    "id": "storehouse.requests.plan-request",
+    "title": "Заявка для плана производства",
+    "slug": "заявка-для-плана-производства",
+    "file": "заявка-для-плана-производства.json",
+    "level": "expert",
+    "category": "requests",
+    "tags": [
+      "заявки",
+      "план",
+      "производство"
+    ],
+    "cardsCount": 1,
+    "entityCount": 2,
+    "sourceFile": "заявки"
+  },
+  {
+    "id": "storehouse.requests.history",
+    "title": "История по заявке",
+    "slug": "история-по-заявке",
+    "file": "история-по-заявке.json",
+    "level": "basic",
+    "category": "requests",
+    "tags": [
+      "заявки",
+      "история"
+    ],
+    "cardsCount": 1,
+    "entityCount": 1,
+    "sourceFile": "заявки"
+  },
+  {
+    "id": "storehouse.requests.calorie-report",
+    "title": "Отчёт Калорийность заявки",
+    "slug": "отчёт-калорийность-заявки",
+    "file": "отчёт-калорийность-заявки.json",
+    "level": "expert",
+    "category": "requests",
+    "tags": [
+      "заявки",
+      "отчёт",
+      "калорийность"
+    ],
+    "cardsCount": 1,
+    "entityCount": 2,
+    "sourceFile": "заявки"
+  }
+]

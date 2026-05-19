@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Создание инструкции</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      padding: 20px;
+    }
+    h1 { color: #58a6ff; margin-bottom: 20px; }
+    .container { max-width: 900px; margin: 0 auto; }
+
+    .section {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    label { display: block; margin-bottom: 6px; color: #8b949e; font-size: 13px; }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #58a6ff;
+    }
+
+    .card-item {
+      background: #21262d;
+      border-radius: 6px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .block-item {
+      background: #0d1117;
+      border-left: 3px solid #58a6ff;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .block-item.warning { border-color: #d29922; }
+    .block-item.checklist { border-color: #3fb950; }
+    .block-item.media { border-color: #a371f7; }
+    .block-item.question { border-color: #f85149; }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    .btn-primary { background: #238636; color: #fff; }
+    .btn-secondary { background: #21262d; color: #c9d1d9; }
+    .btn-danger { background: #f85149; color: #fff; }
+    .btn:hover { opacity: 0.9; }
+
+    .row { display: flex; gap: 12px; }
+    .row > * { flex: 1; }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .card-title { font-size: 16px; font-weight: 600; color: #58a6ff; }
+
+    .preview {
+      background: #0d1117;
+      padding: 16px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 12px;
+      max-height: 400px;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+
+    .tags-input {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+    }
+    .tag {
+      background: #30363d;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tag span { cursor: pointer; color: #f85149; }
+
+    .block-type-select {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .block-type-btn {
+      padding: 6px 12px;
+      font-size: 12px;
+      background: #21262d;
+      border: 1px solid #30363d;
+      border-radius: 4px;
+      cursor: pointer;
+      color: #8b949e;
+    }
+    .block-type-btn.active { background: #58a6ff; color: #fff; border-color: #58a6ff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📝 Создание инструкции</h1>
+
+    <div class="section">
+      <h3 style="margin-bottom: 16px; color: #8b949e;">Основные данные</h3>
+      <label>Название инструкции</label>
+      <input type="text" id="title" placeholder="Например: Создание товара в StoreHouse Pro">
+
+      <label>Описание</label>
+      <textarea id="description" rows="2" placeholder="Краткое описание инструкции"></textarea>
+
+      <div class="row">
+        <div>
+          <label>Уровень сложности</label>
+          <select id="level">
+            <option value="basic">Базовый</option>
+            <option value="intermediate">Средний</option>
+            <option value="advanced">Продвинутый</option>
+            <option value="expert">Экспертный</option>
+          </select>
+        </div>
+        <div>
+          <label>Теги</label>
+          <input type="text" id="tagsInput" placeholder="через запятую: склад, товары, основы">
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="card-header">
+        <h3 style="color: #8b949e;">Карточки</h3>
+        <button class="btn btn-secondary" onclick="addCard()">+ Добавить карточку</button>
+      </div>
+      <div id="cardsContainer"></div>
+    </div>
+
+    <div class="section">
+      <button class="btn btn-primary" onclick="generateJson()">Сгенерировать JSON</button>
+      <button class="btn btn-secondary" onclick="downloadJson()">Скачать файл</button>
+      <button class="btn btn-secondary" onclick="copyJson()">Копировать</button>
+    </div>
+
+    <div class="section">
+      <label>Результат (JSON)</label>
+      <textarea id="output" rows="15" readonly></textarea>
+    </div>
+  </div>
+
+  <script>
+    const ICONS = ['List', 'FileText', 'ClipboardList', 'Image', 'AlertTriangle', 'HelpCircle', 'Settings', 'Lightbulb', 'BarChart', 'Target', 'CheckCircle', 'Star', 'BookOpen', 'Clock', 'Users', 'Package', 'Database', 'Printer', 'DollarSign', 'ShoppingCart'];
+    const COLORS = ['slate', 'gray', 'zinc', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose', 'red', 'orange', 'amber', 'yellow', 'lime', 'green', 'emerald', 'teal', 'cyan', 'sky'];
+    const BLOCK_TYPES = ['text', 'warning', 'media', 'question', 'checklist'];
+
+    let cardIndex = 0;
+
+    function createCard() {
+      const id = cardIndex++;
+      return `
+        <div class="card-item" id="card-${id}">
+          <div class="card-header">
+            <span class="card-title">Карточка ${id + 1}</span>
+            <button class="btn btn-danger" onclick="removeCard(${id})">Удалить</button>
+          </div>
+          <label>Название карточки</label>
+          <input type="text" class="card-title-input" placeholder="Например: Подготовка">
+
+          <label>Описание</label>
+          <input type="text" class="card-desc-input" placeholder="Краткое описание">
+
+          <div class="row">
+            <div>
+              <label>Иконка</label>
+              <select class="card-icon">
+                ${ICONS.map(i => `<option value="${i}">${i}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label>Цвет</label>
+              <select class="card-color">
+                ${COLORS.map(c => `<option value="${c}">${c}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top: 12px;">
+            <button class="btn btn-secondary" onclick="addBlock(${id})">+ Добавить блок</button>
+          </div>
+          <div class="blocks-container" id="blocks-${id}"></div>
+        </div>
+      `;
+    }
+
+    function createBlock(cardId, blockIndex) {
+      return `
+        <div class="block-item" id="block-${cardId}-${blockIndex}">
+          <div class="block-type-select">
+            ${BLOCK_TYPES.map(t => `<button class="block-type-btn" onclick="setBlockType(${cardId}, ${blockIndex}, '${t}')">${t}</button>`).join('')}
+            <button class="btn btn-danger" style="margin-left: auto; padding: 4px 8px; font-size: 11px;" onclick="removeBlock(${cardId}, ${blockIndex})">×</button>
+          </div>
+          <div class="block-content">
+            <input type="text" class="block-title" placeholder="Заголовок блока" style="margin-bottom: 6px;">
+            <textarea class="block-desc" rows="2" placeholder="Содержимое блока"></textarea>
+            <div class="checklist-items" style="display: none;">
+              <input type="text" class="checklist-items-input" placeholder="Пункты через запятую">
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addCard() {
+      const container = document.getElementById('cardsContainer');
+      container.insertAdjacentHTML('beforeend', createCard());
+    }
+
+    function removeCard(id) {
+      document.getElementById(`card-${id}`).remove();
+    }
+
+    function addBlock(cardId) {
+      const container = document.getElementById(`blocks-${cardId}`);
+      const blockIndex = container.children.length;
+      container.insertAdjacentHTML('beforeend', createBlock(cardId, blockIndex));
+    }
+
+    function removeBlock(cardId, blockIndex) {
+      document.getElementById(`block-${cardId}-${blockIndex}`).remove();
+    }
+
+    function setBlockType(cardId, blockIndex, type) {
+      const block = document.getElementById(`block-${cardId}-${blockIndex}`);
+      block.className = `block-item ${type}`;
+      const content = block.querySelector('.block-content');
+      const checklistDiv = content.querySelector('.checklist-items');
+
+      if (type === 'checklist') {
+        checklistDiv.style.display = 'block';
+        content.querySelector('.block-desc').placeholder = 'Описание (не обязательно)';
+      } else {
+        checklistDiv.style.display = 'none';
+      }
+    }
+
+    function generateJson() {
+      const title = document.getElementById('title').value;
+      const description = document.getElementById('description').value;
+      const level = document.getElementById('level').value;
+      const tags = document.getElementById('tagsInput').value.split(',').map(t => t.trim()).filter(t => t);
+
+      const cards = [];
+      document.querySelectorAll('.card-item').forEach(cardEl => {
+        const cardTitle = cardEl.querySelector('.card-title-input').value;
+        const cardDesc = cardEl.querySelector('.card-desc-input').value;
+        const cardIcon = cardEl.querySelector('.card-icon').value;
+        const cardColor = cardEl.querySelector('.card-color').value;
+
+        const blocks = [];
+        cardEl.querySelectorAll('.block-item').forEach(blockEl => {
+          const blockType = BLOCK_TYPES.find(t => blockEl.classList.contains(t)) || 'text';
+          const blockTitle = blockEl.querySelector('.block-title').value;
+          const blockDesc = blockEl.querySelector('.block-desc').value;
+
+          const block = { type: blockType };
+
+          if (blockType === 'checklist') {
+            const itemsStr = blockEl.querySelector('.checklist-items-input').value;
+            block.items = itemsStr.split(',').map(t => ({ text: t.trim(), checked: false })).filter(i => i.text);
+          } else {
+            if (blockTitle) block.title = blockTitle;
+            if (blockDesc) block.description = blockDesc;
+          }
+
+          if (Object.keys(block).length > 1) blocks.push(block);
+        });
+
+        if (cardTitle) {
+          cards.push({
+            title: cardTitle,
+            description: cardDesc,
+            icon: cardIcon,
+            color: cardColor,
+            blocks: blocks.length ? blocks : [{ type: 'text', title: cardTitle, description: cardDesc }]
+          });
+        }
+      });
+
+      const result = [{
+        title: title || 'Инструкция',
+        description,
+        tags,
+        level,
+        cards
+      }];
+
+      document.getElementById('output').value = JSON.stringify(result, null, 2);
+    }
+
+    function downloadJson() {
+      const content = document.getElementById('output').value;
+      if (!content) { alert('Сначала сгенерируйте JSON'); return; }
+      const blob = new Blob([content], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'instruction.json';
+      a.click();
+    }
+
+    function copyJson() {
+      const content = document.getElementById('output').value;
+      if (!content) { alert('Сначала сгенерируйте JSON'); return; }
+      navigator.clipboard.writeText(content);
+      alert('Скопировано!');
+    }
+
+    // Initialize with one card
+    addCard();
+  </script>
+</body>
+</html>

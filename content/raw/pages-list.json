@@ -1,0 +1,352 @@
+[
+  {
+    "id": "1146986",
+    "title": "StoreHouse Pro",
+    "type": "page",
+    "version": 14,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/1146986/StoreHouse+Pro"
+  },
+  {
+    "id": "9798993",
+    "title": "Калькуляция и складской учет",
+    "type": "page",
+    "version": 8,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/9798993/%D0%9A%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F+%D0%B8+%D1%81%D0%BA%D0%BB%D0%B0%D0%B4%D1%81%D0%BA%D0%BE%D0%B9+%D1%83%D1%87%D0%B5%D1%82"
+  },
+  {
+    "id": "9799052",
+    "title": "Предварительные соглашения",
+    "type": "page",
+    "version": 10,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/9799052/%D0%9F%D1%80%D0%B5%D0%B4%D0%B2%D0%B0%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5+%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%88%D0%B5%D0%BD%D0%B8%D1%8F"
+  },
+  {
+    "id": "9799054",
+    "title": "Обозначения в изображении структуры дерева",
+    "type": "page",
+    "version": 1,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/9799054/%D0%9E%D0%B1%D0%BE%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D1%8F+%D0%B2+%D0%B8%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B8+%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D1%8B+%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%B0"
+  },
+  {
+    "id": "9799062",
+    "title": "Описание интерфейса приложения StoreHouse Pro",
+    "type": "page",
+    "version": 25,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/9799062/%D0%9E%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%D0%B0+%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F+StoreHouse+Pro"
+  },
+  {
+    "id": "9799394",
+    "title": "Схема складского учета",
+    "type": "page",
+    "version": 2,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/9799394/%D0%A1%D1%85%D0%B5%D0%BC%D0%B0+%D1%81%D0%BA%D0%BB%D0%B0%D0%B4%D1%81%D0%BA%D0%BE%D0%B3%D0%BE+%D1%83%D1%87%D0%B5%D1%82%D0%B0"
+  },
+  {
+    "id": "9799397",
+    "title": "Запуск системы и ее состав",
+    "type": "page",
+    "version": 6,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/9799397/%D0%97%D0%B0%D0%BF%D1%83%D1%81%D0%BA+%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B+%D0%B8+%D0%B5%D0%B5+%D1%81%D0%BE%D1%81%D1%82%D0%B0%D0%B2"
+  },
+  {
+    "id": "9799409",
+    "title": "Начало работы в приложении StoreHouse Pro",
+    "type": "page",
+    "version": 9,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/9799409/%D0%9D%D0%B0%D1%87%D0%B0%D0%BB%D0%BE+%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B+%D0%B2+%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B8+StoreHouse+Pro"
+  },
+  {
+    "id": "9799412",
+    "title": "Обзор состава приложения",
+    "type": "page",
+    "version": 12,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/9799412/%D0%9E%D0%B1%D0%B7%D0%BE%D1%80+%D1%81%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%B0+%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F"
+  },
+  {
+    "id": "9799425",
+    "title": "Словари",
+    "type": "page",
+    "version": 6,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/9799425/%D0%A1%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D0%B8"
+  },
+  {
+    "id": "9799430",
+    "title": "Словарь Товары",
+    "type": "page",
+    "version": 5,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/9799430/%D0%A1%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8C+%D0%A2%D0%BE%D0%B2%D0%B0%D1%80%D1%8B"
+  },
+  {
+    "id": "9799432",
+    "title": "Создание товарной группы",
+    "type": "page",
+    "version": 5,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/9799432/%D0%A1%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5+%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%BD%D0%BE%D0%B9+%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B"
+  },
+  {
+    "id": "9799436",
+    "title": "Редактирование товарной группы",
+    "type": "page",
+    "version": 2,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/9799436/%D0%A0%D0%B5%D0%B4%D0%B0%D0%BA%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5+%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%BD%D0%BE%D0%B9+%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B"
+  },
+  {
+    "id": "9799438",
+    "title": "Удаление товарной группы",
+    "type": "page",
+    "version": 2,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/9799438/%D0%A3%D0%B4%D0%B0%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5+%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%BD%D0%BE%D0%B9+%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B"
+  },
+  {
+    "id": "9799440",
+    "title": "Удалить товарную группу с подгруппами",
+    "type": "page",
+    "version": 8,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/9799440/%D0%A3%D0%B4%D0%B0%D0%BB%D0%B8%D1%82%D1%8C+%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%BD%D1%83%D1%8E+%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%83+%D1%81+%D0%BF%D0%BE%D0%B4%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%D0%BC%D0%B8"
+  },
+  {
+    "id": "9799442",
+    "title": "Создание товара",
+    "type": "page",
+    "version": 3,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/9799442/%D0%A1%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5+%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%B0"
+  },
+  {
+    "id": "9799444",
+    "title": "Заполнение карточки товара",
+    "type": "page",
+    "version": 26,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/9799444/%D0%97%D0%B0%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5+%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%BA%D0%B8+%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%B0"
+  },
+  {
+    "id": "9799475",
+    "title": "Товары, импортированные из r_keeper",
+    "type": "page",
+    "version": 8,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/9799475/%D0%A2%D0%BE%D0%B2%D0%B0%D1%80%D1%8B+%D0%B8%D0%BC%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5+%D0%B8%D0%B7+r_keeper"
+  },
+  {
+    "id": "9799478",
+    "title": "Список товаров",
+    "type": "page",
+    "version": 5,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/9799478/%D0%A1%D0%BF%D0%B8%D1%81%D0%BE%D0%BA+%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%BE%D0%B2"
+  },
+  {
+    "id": "9799480",
+    "title": "Команды контекстного меню списка товаров",
+    "type": "page",
+    "version": 37,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/9799480/%D0%9A%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B+%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%BD%D0%BE%D0%B3%D0%BE+%D0%BC%D0%B5%D0%BD%D1%8E+%D1%81%D0%BF%D0%B8%D1%81%D0%BA%D0%B0+%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%BE%D0%B2"
+  },
+  {
+    "id": "9799508",
+    "title": "Клонирование карточки товара",
+    "type": "page",
+    "version": 4,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/9799508/%D0%9A%D0%BB%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5+%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%BA%D0%B8+%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%B0"
+  },
+  {
+    "id": "9799510",
+    "title": "Поиск товара",
+    "type": "page",
+    "version": 6,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/9799510/%D0%9F%D0%BE%D0%B8%D1%81%D0%BA+%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%B0"
+  },
+  {
+    "id": "9799511",
+    "title": "Редактирование товара",
+    "type": "page",
+    "version": 3,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/9799511/%D0%A0%D0%B5%D0%B4%D0%B0%D0%BA%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5+%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%B0"
+  },
+  {
+    "id": "9799513",
+    "title": "Перетаскивание товара/группы товаров",
+    "type": "page",
+    "version": 6,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/9799513/%D0%9F%D0%B5%D1%80%D0%B5%D1%82%D0%B0%D1%81%D0%BA%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5+%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%B0+%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B+%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%BE%D0%B2"
+  },
+  {
+    "id": "9799514",
+    "title": "Удаление товара",
+    "type": "page",
+    "version": 4,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/9799514/%D0%A3%D0%B4%D0%B0%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5+%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%B0"
+  },
+  {
+    "id": "10814363",
+    "title": "Словарь Товарные группы",
+    "type": "page",
+    "version": 6,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/10814363/%D0%A1%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8C+%D0%A2%D0%BE%D0%B2%D0%B0%D1%80%D0%BD%D1%8B%D0%B5+%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B"
+  },
+  {
+    "id": "10814369",
+    "title": "Словарь Комплекты",
+    "type": "page",
+    "version": 9,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/10814369/%D0%A1%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8C+%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D1%8B"
+  },
+  {
+    "id": "10814371",
+    "title": "Создание группы комплектов",
+    "type": "page",
+    "version": 4,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/10814371/%D0%A1%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B+%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D0%BE%D0%B2"
+  },
+  {
+    "id": "10814372",
+    "title": "Редактирование группы комплектов",
+    "type": "page",
+    "version": 3,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/10814372/%D0%A0%D0%B5%D0%B4%D0%B0%D0%BA%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B+%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D0%BE%D0%B2"
+  },
+  {
+    "id": "10814374",
+    "title": "Удаление группы комплектов",
+    "type": "page",
+    "version": 3,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/10814374/%D0%A3%D0%B4%D0%B0%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5+%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B+%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D0%BE%D0%B2"
+  },
+  {
+    "id": "10814375",
+    "title": "Создание комплекта",
+    "type": "page",
+    "version": 8,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/10814375/%D0%A1%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5+%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D0%B0"
+  },
+  {
+    "id": "10814377",
+    "title": "Заполнение карточки комплекта",
+    "type": "page",
+    "version": 57,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/10814377/%D0%97%D0%B0%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5+%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%BA%D0%B8+%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D0%B0"
+  },
+  {
+    "id": "10814435",
+    "title": "Комплекты, импортированные из r_keeper",
+    "type": "page",
+    "version": 7,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/10814435/%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D1%8B+%D0%B8%D0%BC%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5+%D0%B8%D0%B7+r_keeper"
+  },
+  {
+    "id": "10814438",
+    "title": "Команды контекстного меню списка комплектов",
+    "type": "page",
+    "version": 15,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/10814438/%D0%9A%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B+%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%BD%D0%BE%D0%B3%D0%BE+%D0%BC%D0%B5%D0%BD%D1%8E+%D1%81%D0%BF%D0%B8%D1%81%D0%BA%D0%B0+%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D0%BE%D0%B2"
+  },
+  {
+    "id": "10814452",
+    "title": "Клонирование комплекта",
+    "type": "page",
+    "version": 4,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/10814452/%D0%9A%D0%BB%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5+%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D0%B0"
+  },
+  {
+    "id": "10814454",
+    "title": "Поиск комплекта",
+    "type": "page",
+    "version": 3,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/10814454/%D0%9F%D0%BE%D0%B8%D1%81%D0%BA+%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D0%B0"
+  },
+  {
+    "id": "10814456",
+    "title": "Редактирование комплекта",
+    "type": "page",
+    "version": 8,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/10814456/%D0%A0%D0%B5%D0%B4%D0%B0%D0%BA%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5+%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D0%B0"
+  },
+  {
+    "id": "10814458",
+    "title": "Перетаскивание комплекта/группы комплектов",
+    "type": "page",
+    "version": 2,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/10814458/%D0%9F%D0%B5%D1%80%D0%B5%D1%82%D0%B0%D1%81%D0%BA%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5+%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D0%B0+%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B+%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D0%BE%D0%B2"
+  },
+  {
+    "id": "10814459",
+    "title": "Удаление комплекта",
+    "type": "page",
+    "version": 3,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/10814459/%D0%A3%D0%B4%D0%B0%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5+%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D0%B0"
+  },
+  {
+    "id": "10814461",
+    "title": "Словарь взаимозаменяемые товары",
+    "type": "page",
+    "version": 7,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/10814461/%D0%A1%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8C+%D0%B2%D0%B7%D0%B0%D0%B8%D0%BC%D0%BE%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D1%8F%D0%B5%D0%BC%D1%8B%D0%B5+%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D1%8B"
+  },
+  {
+    "id": "10814462",
+    "title": "Создание группы взаимозаменяемых товаров",
+    "type": "page",
+    "version": 2,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/10814462/%D0%A1%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B+%D0%B2%D0%B7%D0%B0%D0%B8%D0%BC%D0%BE%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D1%8F%D0%B5%D0%BC%D1%8B%D1%85+%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%BE%D0%B2"
+  },
+  {
+    "id": "10814463",
+    "title": "Редактирование группы взаимозаменяемых товаров",
+    "type": "page",
+    "version": 3,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/10814463/%D0%A0%D0%B5%D0%B4%D0%B0%D0%BA%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B+%D0%B2%D0%B7%D0%B0%D0%B8%D0%BC%D0%BE%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D1%8F%D0%B5%D0%BC%D1%8B%D1%85+%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%BE%D0%B2"
+  },
+  {
+    "id": "10814464",
+    "title": "Удаление группы взаимозаменяемых товаров",
+    "type": "page",
+    "version": 3,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/10814464/%D0%A3%D0%B4%D0%B0%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5+%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B+%D0%B2%D0%B7%D0%B0%D0%B8%D0%BC%D0%BE%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D1%8F%D0%B5%D0%BC%D1%8B%D1%85+%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%BE%D0%B2"
+  },
+  {
+    "id": "10814465",
+    "title": "Добавление товара в группу взаимозаменяемых товаров",
+    "type": "page",
+    "version": 5,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/10814465/%D0%94%D0%BE%D0%B1%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5+%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%B0+%D0%B2+%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%83+%D0%B2%D0%B7%D0%B0%D0%B8%D0%BC%D0%BE%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D1%8F%D0%B5%D0%BC%D1%8B%D1%85+%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%BE%D0%B2"
+  },
+  {
+    "id": "10814466",
+    "title": "Редактирование списка товаров в группе взаимозамен",
+    "type": "page",
+    "version": 6,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/10814466/%D0%A0%D0%B5%D0%B4%D0%B0%D0%BA%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5+%D1%81%D0%BF%D0%B8%D1%81%D0%BA%D0%B0+%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%BE%D0%B2+%D0%B2+%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B5+%D0%B2%D0%B7%D0%B0%D0%B8%D0%BC%D0%BE%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD"
+  },
+  {
+    "id": "10814468",
+    "title": "Вхождение в комплекты группы взаимозаменяемых товаров",
+    "type": "page",
+    "version": 4,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/10814468/%D0%92%D1%85%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5+%D0%B2+%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D1%8B+%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B+%D0%B2%D0%B7%D0%B0%D0%B8%D0%BC%D0%BE%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D1%8F%D0%B5%D0%BC%D1%8B%D1%85+%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%BE%D0%B2"
+  },
+  {
+    "id": "10814470",
+    "title": "Словарь Единицы измерения",
+    "type": "page",
+    "version": 5,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/10814470/%D0%A1%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8C+%D0%95%D0%B4%D0%B8%D0%BD%D0%B8%D1%86%D1%8B+%D0%B8%D0%B7%D0%BC%D0%B5%D1%80%D0%B5%D0%BD%D0%B8%D1%8F"
+  },
+  {
+    "id": "10814472",
+    "title": "Создание группы единиц измерения",
+    "type": "page",
+    "version": 3,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/10814472/%D0%A1%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B+%D0%B5%D0%B4%D0%B8%D0%BD%D0%B8%D1%86+%D0%B8%D0%B7%D0%BC%D0%B5%D1%80%D0%B5%D0%BD%D0%B8%D1%8F"
+  },
+  {
+    "id": "10814474",
+    "title": "Редактирование группы единиц измерения",
+    "type": "page",
+    "version": 2,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/10814474/%D0%A0%D0%B5%D0%B4%D0%B0%D0%BA%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B+%D0%B5%D0%B4%D0%B8%D0%BD%D0%B8%D1%86+%D0%B8%D0%B7%D0%BC%D0%B5%D1%80%D0%B5%D0%BD%D0%B8%D1%8F"
+  },
+  {
+    "id": "10814475",
+    "title": "Удаление группы единиц измерения",
+    "type": "page",
+    "version": 3,
+    "link": "https://docs.rkeeper.ru/spaces/SH5/pages/10814475/%D0%A3%D0%B4%D0%B0%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5+%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B+%D0%B5%D0%B4%D0%B8%D0%BD%D0%B8%D1%86+%D0%B8%D0%B7%D0%BC%D0%B5%D1%80%D0%B5%D0%BD%D0%B8%D1%8F"
+  }
+]

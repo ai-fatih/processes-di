@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>R-Keeper Docs - Fetch & Parse</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      min-height: 100vh;
+    }
+    .header {
+      background: #161b22;
+      padding: 16px 24px;
+      border-bottom: 1px solid #30363d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header h1 { color: #58a6ff; font-size: 20px; }
+    .tabs { display: flex; gap: 8px; }
+    .tab {
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      background: transparent;
+      color: #8b949e;
+      border: none;
+      font-size: 14px;
+    }
+    .tab.active { background: #21262d; color: #58a6ff; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .input-group { margin-bottom: 16px; }
+    label { display: block; margin-bottom: 8px; color: #8b949e; font-size: 14px; }
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 14px;
+    }
+    input:focus, textarea:focus { outline: none; border-color: #58a6ff; }
+    button {
+      padding: 12px 24px;
+      background: #238636;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    button:hover { background: #2ea043; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.secondary { background: #21262d; }
+    button.secondary:hover { background: #30363d; }
+
+    .quick-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .quick-link {
+      padding: 6px 12px;
+      background: #21262d;
+      border-radius: 20px;
+      font-size: 13px;
+      cursor: pointer;
+      color: #58a6ff;
+    }
+    .quick-link:hover { background: #30363d; }
+
+    .result { margin-top: 20px; }
+    .result pre {
+      background: #0d1117;
+      padding: 16px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 13px;
+      max-height: 400px;
+    }
+    .success { color: #3fb950; }
+    .error { color: #f85149; }
+
+    .files-list {
+      max-height: 500px;
+      overflow-y: auto;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+    }
+    .file-item {
+      padding: 10px 16px;
+      border-bottom: 1px solid #21262d;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    .file-item:hover { background: #161b22; }
+    .file-path { color: #8b949e; }
+
+    .instructions-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .instructions-table th, .instructions-table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #21262d;
+    }
+    .instructions-table th { background: #161b22; color: #8b949e; }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      background: #21262d;
+      border-radius: 12px;
+      font-size: 12px;
+      margin-right: 4px;
+    }
+    .badge {
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .badge-basic { background: #1f6feb; color: #fff; }
+    .badge-intermediate { background: #a371f7; color: #fff; }
+    .badge-advanced { background: #d29922; color: #fff; }
+    .badge-expert { background: #f85149; color: #fff; }
+
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid #30363d;
+      border-top-color: #58a6ff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-right: 8px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .stats { display: flex; gap: 24px; margin-bottom: 20px; }
+    .stat { background: #161b22; padding: 16px 24px; border-radius: 8px; }
+    .stat-value { font-size: 24px; font-weight: bold; color: #58a6ff; }
+    .stat-label { color: #8b949e; font-size: 13px; margin-top: 4px; }
+
+    .json-output {
+      background: #0d1117;
+      padding: 20px;
+      border-radius: 8px;
+      max-height: 600px;
+      overflow: auto;
+    }
+    .json-output pre { margin: 0; font-size: 12px; font-family: monospace; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>📥 R-Keeper Docs</h1>
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('fetch')">Fetch</button>
+      <button class="tab" onclick="showTab('parse')">Parse</button>
+      <button class="tab" onclick="showTab('instructions')">Instructions</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- FETCH TAB -->
+    <div id="fetch" class="section active">
+      <div class="card">
+        <div class="input-group">
+          <label>Ссылка на страницу Confluence</label>
+          <input type="text" id="url" placeholder="https://docs.rkeeper.ru/sh5/slovar-tovary-9799430.html">
+        </div>
+        <button id="fetchBtn" onclick="fetchDocs()">Скачать</button>
+
+        <div class="quick-links">
+          <span class="quick-link" onclick="setUrl('9799430')">Словарь Товары</span>
+          <span class="quick-link" onclick="setUrl('9798993')">Калькуляция</span>
+          <span class="quick-link" onclick="setUrl('9799394')">Схема склада</span>
+          <span class="quick-link" onclick="setUrl('10814655')">Документы</span>
+          <span class="quick-link" onclick="setUrl('10814946')">Заявки</span>
+          <span class="quick-link" onclick="setUrl('10815772')">Отчеты</span>
+        </div>
+      </div>
+      <div id="fetchResult"></div>
+    </div>
+
+    <!-- PARSE TAB -->
+    <div id="parse" class="section">
+      <div class="card">
+        <h3 style="margin-bottom: 16px;">Парсинг MD → JSON</h3>
+        <p style="color: #8b949e; margin-bottom: 16px;">
+          Сканирует папку docs и создает instructions.json по шаблону
+        </p>
+        <button onclick="parseDocs()">Запустить парсинг</button>
+        <button class="secondary" onclick="loadFiles()">Обновить список файлов</button>
+      </div>
+      <div id="parseResult"></div>
+      <div id="filesResult"></div>
+    </div>
+
+    <!-- INSTRUCTIONS TAB -->
+    <div id="instructions" class="section">
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-value" id="totalCount">-</div>
+          <div class="stat-label">Всего инструкций</div>
+        </div>
+      </div>
+      <div class="card">
+        <button class="secondary" onclick="loadInstructions()">Обновить</button>
+        <button onclick="downloadJson()">Скачать JSON</button>
+      </div>
+      <div id="instructionsResult">
+        <div class="json-output"><pre id="jsonOutput">Загрузка...</pre></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showTab(tab) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(tab).classList.add('active');
+      event.target.classList.add('active');
+      if (tab === 'instructions') loadInstructions();
+      if (tab === 'parse') loadFiles();
+    }
+
+    function setUrl(id) {
+      document.getElementById('url').value = `https://docs.rkeeper.ru/sh5/pages/viewpage.action?pageId=${id}`;
+    }
+
+    async function fetchDocs() {
+      const url = document.getElementById('url').value.trim();
+      const btn = document.getElementById('fetchBtn');
+      const result = document.getElementById('fetchResult');
+
+      if (!url) { result.innerHTML = '<div class="error">Введите ссылку</div>'; return; }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>Загрузка...';
+
+      try {
+        const res = await fetch('/api/fetch', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url })
+        });
+        const data = await res.json();
+        if (data.success) {
+          result.innerHTML = `<div class="success">✅ Готово! Страниц: ${data.count}, папка: docs/${data.folder}</div>`;
+        } else {
+          throw new Error(data.error);
+        }
+      } catch (e) {
+        result.innerHTML = `<div class="error">❌ ${e.message}</div>`;
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = 'Скачать';
+    }
+
+    async function parseDocs() {
+      const result = document.getElementById('parseResult');
+      result.innerHTML = '<span class="spinner"></span>Парсинг...';
+
+      try {
+        const res = await fetch('/api/parse');
+        const data = await res.json();
+        result.innerHTML = `<div class="success">✅ Готово! ${data.count} инструкций</div>`;
+      } catch (e) {
+        result.innerHTML = `<div class="error">❌ ${e.message}</div>`;
+      }
+    }
+
+    async function loadFiles() {
+      const result = document.getElementById('filesResult');
+      try {
+        const res = await fetch('/api/files');
+        const data = await res.json();
+        result.innerHTML = `
+          <div class="card">
+            <h4>Найдено ${data.count} MD файлов</h4>
+            <div class="files-list">
+              ${data.files.slice(0, 50).map(f => `<div class="file-item"><span>${f.replace('docs/', '')}</span></div>`).join('')}
+              ${data.count > 50 ? `<div class="file-item">... и ещё ${data.count - 50} файлов</div>` : ''}
+            </div>
+          </div>
+        `;
+      } catch (e) {
+        result.innerHTML = `<div class="error">${e.message}</div>`;
+      }
+    }
+
+    async function loadInstructions() {
+      try {
+        const res = await fetch('/api/instructions');
+        const data = await res.json();
+        document.getElementById('totalCount').textContent = data.length;
+        document.getElementById('jsonOutput').textContent = JSON.stringify(data, null, 2);
+      } catch (e) {
+        document.getElementById('jsonOutput').textContent = 'Ошибка: ' + e.message;
+      }
+    }
+
+    function downloadJson() {
+      const content = document.getElementById('jsonOutput').textContent;
+      const blob = new Blob([content], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'instructions.json';
+      a.click();
+    }
+  </script>
+</body>
+</html>

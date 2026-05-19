@@ -1,0 +1,112 @@
+{
+  "sections": [
+    {
+      "name": "Словари",
+      "description": "Базовые справочники системы",
+      "items": [
+        { "id": "dict-products", "title": "Словарь Товары", "status": "done", "files": ["словарь-товары/", "instructions-dictionaries.json"] },
+        { "id": "dict-product-groups", "title": "Словарь Товарные группы", "status": "done", "files": ["словарь-товарные-группы/", "instructions-dictionaries.json"] },
+        { "id": "dict-kits", "title": "Словарь Комплекты", "status": "done", "files": ["словарь-комплекты/", "instructions-dictionaries.json"] },
+        { "id": "dict-interchangeable", "title": "Словарь Взаимозаменяемые товары", "status": "done", "files": ["словарь-взаимозаменяемые-товары/", "instructions-dictionaries.json"] },
+        { "id": "dict-units", "title": "Словарь Единицы измерения", "status": "done", "files": ["словарь-единицы-измерения/", "instructions-dictionaries.json"] },
+        { "id": "dict-correspondents", "title": "Словарь Корреспонденты", "status": "done", "files": ["словарь-корреспонденты/", "instructions-dictionaries.json"] },
+        { "id": "dict-departments", "title": "Словарь Подразделения", "status": "done", "files": ["словарь-подразделения/", "instructions-dictionaries.json"] },
+        { "id": "dict-enterprises", "title": "Словарь Предприятия", "status": "done", "files": ["словарь-предприятия/", "instructions-dictionaries.json"] },
+        { "id": "dict-legal-entities", "title": "Словарь Юридические лица", "status": "done", "files": ["словарь-юридические-лица/", "instructions-dictionaries.json"] }
+      ]
+    },
+    {
+      "name": "Заявки",
+      "description": "Все типы заявок, их создание и обработка",
+      "items": [
+        { "id": "requests-overview", "title": "Обзор заявок (типы, обработка, документы)", "status": "done", "files": ["заявки/заявки.md", "instructions-requests.json"] },
+        { "id": "requests-create", "title": "Создание заявки вручную", "status": "done", "files": ["заявки/заявки/создание-заявки-вручную.md"] },
+        { "id": "requests-external", "title": "Внешняя заявка (создание, заполнение, контекстное меню)", "status": "done", "files": ["instructions-requests.json"] },
+        { "id": "requests-return", "title": "Возврат", "status": "done", "files": ["заявки/заявки/возврат.md"] },
+        { "id": "requests-internal", "title": "Внутренняя заявка", "status": "done", "files": [] },
+        { "id": "requests-child", "title": "Дочерняя заявка", "status": "done", "files": ["instructions-requests.json"] },
+        { "id": "requests-imported", "title": "Импортированные заявки", "status": "done", "files": ["заявки/заявки/импортированные-заявки.md"] },
+        { "id": "requests-processing", "title": "Обработка заявок", "status": "done", "files": ["заявки/заявки/обработка-заявок.md", "instructions-requests.json"] },
+        { "id": "requests-list", "title": "Список заявок", "status": "done", "files": ["заявки/заявки/список-заявок.md"] },
+        { "id": "requests-edit", "title": "Редактирование заявки", "status": "done", "files": ["заявки/заявки/редактирование-заявки.md"] },
+        { "id": "requests-delete", "title": "Удаление заявки", "status": "done", "files": ["заявки/заявки/удаление-заявки.md"] },
+        { "id": "requests-clone", "title": "Клонирование заявки", "status": "done", "files": ["заявки/заявки/клонирование-заявки.md"] },
+        { "id": "requests-tree", "title": "Работа с деревом заявок", "status": "done", "files": ["заявки/заявки/работа-с-деревом-заявок.md"] },
+        { "id": "requests-history", "title": "История по заявке", "status": "done", "files": ["заявки/заявки/история-по-заявке.md"] },
+        { "id": "requests-production-plan", "title": "План производства и снабжения", "status": "done", "files": ["заявки/заявки/план-производства-снабжения.md"] },
+        { "id": "requests-calculate-receipt", "title": "Рассчитать необходимый приход для группы заявок", "status": "done", "files": ["заявки/заявки/рассчитать-необходимый-приход-для-группы-заявок.md"] },
+        { "id": "requests-semi-finished", "title": "Производство и списание полуфабрикатов", "status": "done", "files": ["заявки/заявки/производство-и-списание-полуфабрикатов.md"] },
+        { "id": "requests-calorie", "title": "Отчет калорийность заявки", "status": "done", "files": ["заявки/заявки/отчет-калорийность-заявки.md"] },
+        { "id": "requests-request-for-plan", "title": "Заявка для плана производства", "status": "done", "files": ["заявки/заявки/заявка-для-плана-производства.md"] }
+      ]
+    },
+    {
+      "name": "Документы",
+      "description": "Типы накладных и документов движения товаров",
+      "items": [
+        { "id": "docs-overview", "title": "Обзор документов (типы, себестоимость, статусы)", "status": "pending", "files": ["документы/документы.md"] },
+        { "id": "docs-incoming", "title": "Приходная накладная", "status": "pending", "files": [] },
+        { "id": "docs-outgoing", "title": "Расходная накладная", "status": "pending", "files": [] },
+        { "id": "docs-internal-transfer", "title": "Внутреннее перемещение", "status": "pending", "files": [] },
+        { "id": "docs-internal-sale", "title": "Внутренняя продажа", "status": "pending", "files": [] },
+        { "id": "docs-reconciliation", "title": "Сличительная ведомость", "status": "done", "files": ["instructions-inventory-reconciliation.json"] },
+        { "id": "docs-kitting", "title": "Комплектация (см. Себестоимость → Комплектация)", "status": "done", "files": ["instructions-cost.json"] },
+        { "id": "docs-dekitting", "title": "Декомплектация (см. Себестоимость → Декомплектация)", "status": "done", "files": ["instructions-cost.json"] },
+        { "id": "docs-processing-act", "title": "Акт переработки (см. Себестоимость → Акт переработки)", "status": "done", "files": ["instructions-cost.json"] },
+        { "id": "docs-customer-return", "title": "Возврат товара покупателем (см. Себестоимость → Возвраты)", "status": "done", "files": ["instructions-cost.json"] },
+        { "id": "docs-supplier-return", "title": "Возврат товара поставщику (см. Себестоимость → Возвраты)", "status": "done", "files": ["instructions-cost.json"] },
+        { "id": "docs-writeoff", "title": "Списание товара", "status": "pending", "files": [] }
+      ]
+    },
+    {
+      "name": "Себестоимость",
+      "description": "Методы расчета себестоимости, документы, отчеты, интеграции",
+      "items": [
+        { "id": "cost-overview", "title": "Обзор системы себестоимости (концепция, сущности, FIFO)", "status": "done", "files": ["instructions-cost.json"] },
+        { "id": "cost-fifo", "title": "Метод FIFO — подробно (принцип, примеры, задним числом)", "status": "done", "files": ["instructions-cost.json"] },
+        { "id": "cost-alternative-methods", "title": "Альтернативные методы (последний приход, средневзвешенная, LIFO, SH.INI)", "status": "done", "files": ["instructions-cost.json"] },
+        { "id": "cost-incoming", "title": "Себестоимость при приходе (накладные, прейскуранты, права)", "status": "done", "files": ["instructions-cost.json"] },
+        { "id": "cost-outgoing", "title": "Себестоимость при расходе (FIFO, списание по себестоимости, коэффициент)", "status": "done", "files": ["instructions-cost.json"] },
+        { "id": "cost-kitting", "title": "Себестоимость в комплектации (ингредиенты, версии комплекта)", "status": "done", "files": ["instructions-cost.json"] },
+        { "id": "cost-dekitting", "title": "Себестоимость в декомплектации (% распределения)", "status": "done", "files": ["instructions-cost.json"] },
+        { "id": "cost-processing-act", "title": "Себестоимость в акте переработки (расход/приход)", "status": "done", "files": ["instructions-cost.json"] },
+        { "id": "cost-returns", "title": "Себестоимость в возвратах (поставщику, от покупателя)", "status": "done", "files": ["instructions-cost.json"] },
+        { "id": "cost-transfer", "title": "Себестоимость во внутреннем перемещении и продаже", "status": "done", "files": ["instructions-cost.json"] },
+        { "id": "cost-inventory", "title": "Себестоимость в сличительной ведомости", "status": "done", "files": ["instructions-cost.json"] },
+        { "id": "cost-report-chain", "title": "Отчет «Формирование себестоимости» (цепочка документов)", "status": "done", "files": ["instructions-cost.json"] },
+        { "id": "cost-report-dynamics", "title": "Отчет «Динамика изменения себестоимости»", "status": "done", "files": ["instructions-cost.json"] },
+        { "id": "cost-reports", "title": "Себестоимость в отчетах (остатки, производство, комплекты, прогноз)", "status": "done", "files": ["instructions-cost.json"] },
+        { "id": "cost-integration", "title": "Себестоимость в интеграции с 1С и ЕГАИС", "status": "done", "files": ["instructions-cost.json"] },
+        { "id": "cost-api", "title": "API GoodsPCost — программный расчет себестоимости", "status": "done", "files": ["instructions-cost.json"] }
+      ]
+    },
+    {
+      "name": "Товары",
+      "description": "Создание и управление товарами",
+      "items": [
+        { "id": "product-create", "title": "Создание товара", "status": "done", "files": ["instruction-create-product.json"] },
+        { "id": "product-card", "title": "Заполнение карточки товара", "status": "done", "files": ["instruction-create-product.json"] },
+        { "id": "product-edit", "title": "Редактирование товара", "status": "done", "files": ["словарь-товары/словарь-товары/редактирование-товара.md", "instructions-dictionaries.json"] },
+        { "id": "product-delete", "title": "Удаление товара", "status": "done", "files": ["словарь-товары/словарь-товары/удаление-товара.md", "instructions-dictionaries.json"] },
+        { "id": "product-clone", "title": "Клонирование карточки товара", "status": "done", "files": ["словарь-товары/словарь-товары/клонирование-карточки-товара.md", "instructions-dictionaries.json"] },
+        { "id": "product-search", "title": "Поиск товара", "status": "done", "files": ["словарь-товары/словарь-товары/поиск-товара.md", "instructions-dictionaries.json"] },
+        { "id": "product-dropdrag", "title": "Перетаскивание товара/группы", "status": "done", "files": ["словарь-товары/словарь-товары/перетаскивание-товара-группы-товаров.md", "instructions-dictionaries.json"] },
+        { "id": "product-context-menu", "title": "Команды контекстного меню списка товаров", "status": "done", "files": ["словарь-товары/словарь-товары/команды-контекстного-меню-списка-товаров.md", "instructions-dictionaries.json"] }
+      ]
+    },
+    {
+      "name": "Отчеты",
+      "description": "Отчетные формы и аналитика",
+      "items": [
+        { "id": "reports-overview", "title": "Обзор отчетов", "status": "pending", "files": ["отчеты/отчеты.md"] },
+        { "id": "reports-balance", "title": "Ведомости остатков", "status": "pending", "files": [] },
+        { "id": "reports-movement", "title": "Отчеты по движению товаров", "status": "pending", "files": [] },
+        { "id": "reports-counterparty", "title": "Отчеты по контрагентам", "status": "pending", "files": [] },
+        { "id": "reports-realization", "title": "Отчеты по реализации (Акт, Анализ, ABC, по дням)", "status": "done", "files": ["instructions-realization.json"] },
+        { "id": "reports-accounting", "title": "Бухгалтерские отчеты", "status": "pending", "files": [] },
+        { "id": "reports-alcohol", "title": "Алкогольная декларация", "status": "pending", "files": [] },
+        { "id": "reports-lists", "title": "Списки (комплекты, штрихкоды, накладные)", "status": "pending", "files": [] }
+      ]
+    }
+  ]
+}
